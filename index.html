@@ -1,1 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TawakalHub | Bulk Sourcing & Direct Essentials</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --primary-light: #1e293b;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      padding: 80px 0 90px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.18;
+      max-width: 760px;
+      margin: 0 auto 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 32px;
+      color: #cbd5e1;
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .section-title h2 {
+      font-size: 1.9rem;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* Grid Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 30px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-dark);
+      background: #ecfdf5;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-bottom: 22px;
+    }
+
+    .card ul li {
+      padding: 6px 0;
+      font-size: 0.94rem;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card ul li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Process */
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* Contact Box */
+    .cta-box {
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 48px 28px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: 1.85rem;
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      color: #cbd5e1;
+      max-width: 560px;
+      margin: 0 auto 28px;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: var(--card);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links a:not(.btn) {
+        display: none;
+      }
+      .hero {
+        padding: 60px 0 70px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <!-- Minimal Built-in SVG Logo -->
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="36" height="36" rx="8" fill="#0F172A"/>
+          <path d="M10 12H26V15.5H19.8V25H16.2V15.5H10V12Z" fill="#10B981"/>
+          <circle cx="24.5" cy="22.5" r="2.5" fill="#F8FAFC"/>
+        </svg>
+        Tawakal<span>Hub</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#process">How It Works</a>
+        <a href="#contact" class="btn btn-primary">Get a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge">Direct Sourcing • Bulk Supply • Everyday Essentials</div>
+      <h1>Reliable Bulk Sourcing & Ready-to-Ship Products</h1>
+      <p>
+        We connect businesses with verified manufacturing suppliers for bulk & custom orders, alongside curated everyday products built for fast global delivery.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Request Bulk Quote</a>
+        <a href="#services" class="btn btn-outline">Explore What We Do</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two Tracks Section -->
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Two Ways We Serve You</h2>
+        <p>Whether you need a verified bulk supply partner or straightforward ready-to-order goods, we keep the process clear and dependable.</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Track 1 -->
+        <div class="card">
+          <div class="card-tag">Track 01 • B2B & Bulk</div>
+          <h3>Bulk Sourcing & Custom Supply</h3>
+          <p>End-to-end supplier sourcing and order coordination for businesses looking for competitive bulk pricing without the guesswork.</p>
+          <ul>
+            <li>Bulk PPE, packaging, and branded merchandise</li>
+            <li>Flexible MOQ options & transparent unit pricing</li>
+            <li>Pre-production sample checks & supplier verification</li>
+            <li>Direct coordination from factory floor to dispatch</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Inquire for Bulk</a>
+        </div>
+
+        <!-- Track 2 -->
+        <div class="card">
+          <div class="card-tag">Track 02 • Direct Retail</div>
+          <h3>Curated Everyday Essentials</h3>
+          <p>Standardized, high-utility products selected for quality, practical everyday use, and smooth self-serve ordering.</p>
+          <ul>
+            <li>Ready-to-ship standardized items</li>
+            <li>Clear specifications & upfront pricing</li>
+            <li>Quality-checked before dispatch</li>
+            <li>Storefront launching soon on Shopify / Amazon</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline" style="color: var(--primary); border-color: var(--border); background: #f1f5f9;">Get Store Updates</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="process" style="background: #ffffff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-title">
+        <h2>How Bulk Orders Work</h2>
+        <p>Simple, transparent steps from your initial requirement to final delivery.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" style="box-shadow: none;">
+          <div class="step-num">1</div>
+          <h3>Share Your Specs</h3>
+          <p>Tell us the product type, target quantity, and destination country so we match the right supplier.</p>
+        </div>
+        <div class="card" style="box-shadow: none;">
+          <div class="step-num">2</div>
+          <h3>Quote & Sample</h3>
+          <p>Receive clear unit pricing, MOQ, setup details, and sample options before committing to a bulk run.</p>
+        </div>
+        <div class="card" style="box-shadow: none;">
+          <div class="step-num">3</div>
+          <h3>Production & Dispatch</h3>
+          <p>Once confirmed, we oversee order progress, quality checks, and tracked international shipping.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / CTA -->
+  <section id="contact">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Ready to Source or Partner With TawakalHub?</h2>
+        <p>Send us your product requirements, target quantity, or follow our updates on Instagram as we roll out our storefront.</p>
+        <div class="contact-links">
+          <!-- Replace email, WhatsApp number, and IG handle below -->
+          <a href="mailto:tawakalhub@gmail.com?subject=Bulk%20Inquiry%20-%20TawakalHub" class="btn btn-primary">Email Inquiry</a>
+          <a href="https://wa.me/85256880991?text=Hi%20TawakalHub%2C%20I%27d%20like%20to%20inquire%20about%20bulk%20sourcing." target="_blank" class="btn btn-outline">WhatsApp Us</a>
+          <a href="https://instagram.com/tawakalhub" target="_blank" class="btn btn-outline">Instagram @tawakalhub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      © 2026 TawakalHub. Built on trust, clarity, and reliable execution.
+    </div>
+  </footer>
+
+</body>
+</html>
