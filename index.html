@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="TawakalHub — Modern desk accessories & everyday workspace essentials in the UAE." />
-  <title>TawakalHub | Smart Desk & Workspace Essentials UAE</title>
+  <meta name="description" content="TawakalHub — Modern desk accessories and smart workspace essentials in the UAE." />
+  <title>TawakalHub | Smart Desk Essentials</title>
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,22 +19,21 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
           },
           colors: {
             brand: {
-              dark: '#0f172a',
-              slate: '#1e293b',
-              accent: '#0d9488',
-              accentHover: '#0f766e',
-              sand: '#fafaf9',
-              amber: '#d97706',
+              dark: '#0B1726',
+              navy: '#13283F',
+              accent: '#0F766E',
+              accentHover: '#0D5E58',
+              sand: '#F8FAFC',
+              warm: '#F1F5F9',
             }
           },
           boxShadow: {
-            'soft': '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
-            'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
-            'card-hover': '0 20px 35px -10px rgba(15, 23, 42, 0.12)',
+            'card': '0 4px 24px -4px rgba(11, 23, 38, 0.06), 0 1px 4px -1px rgba(11, 23, 38, 0.04)',
+            'card-hover': '0 20px 35px -10px rgba(11, 23, 38, 0.12), 0 4px 12px -2px rgba(11, 23, 38, 0.05)',
           }
         }
       }
@@ -42,54 +41,36 @@
   </script>
 
   <style>
-    /* Subtle designer mesh gradient & custom micro-interactions */
-    .hero-mesh {
-      background-color: #0f172a;
-      background-image:
-        radial-gradient(at 85% 15%, rgba(13, 148, 136, 0.28) 0px, transparent 55%),
-        radial-gradient(at 15% 85%, rgba(30, 64, 175, 0.25) 0px, transparent 50%),
-        radial-gradient(at 50% 50%, rgba(15, 23, 42, 0.95) 0px, transparent 100%);
-    }
-
+    /* Subtle glassmorphism and refined scrollbar */
     .glass-nav {
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
-
+    .hero-mesh {
+      background-color: #0B1726;
+      background-image:
+        radial-gradient(at 85% 15%, rgba(15, 118, 110, 0.32) 0px, transparent 50%),
+        radial-gradient(at 15% 85%, rgba(30, 64, 175, 0.25) 0px, transparent 55%),
+        radial-gradient(at 50% 50%, rgba(19, 40, 63, 0.9) 0px, transparent 100%);
+    }
     .product-card {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
     }
-
     .product-card:hover {
-      transform: translateY(-4px);
-    }
-
-    /* Custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+      transform: translateY(-5px);
+      border-color: rgba(15, 118, 110, 0.35);
     }
   </style>
 </head>
-
-<body class="bg-brand-sand text-slate-900 font-sans antialiased selection:bg-teal-600 selection:text-white">
+<body class="bg-brand-sand text-slate-900 antialiased selection:bg-teal-700 selection:text-white">
 
   <!-- Top Announcement Bar -->
   <div class="bg-brand-dark text-slate-200 text-xs sm:text-sm py-2.5 px-4 border-b border-slate-800">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 text-center">
       <p class="font-medium tracking-wide flex items-center gap-2">
         <span class="inline-block w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
-        <span>UAE-Wide Delivery • Direct Product Enquiries &amp; Personalised Support</span>
+        <span>UAE &amp; International Shipping • Direct Product Enquiries &amp; Support</span>
       </p>
       <div class="hidden sm:flex items-center gap-4 text-slate-400 text-xs">
         <a href="#delivery" class="hover:text-white transition">Shipping Info</a>
@@ -116,7 +97,7 @@
           <span class="font-display font-extrabold text-xl tracking-tight text-slate-900 leading-none">
             Tawakal<span class="text-brand-accent">Hub</span>
           </span>
-          <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mt-0.5">Idher kia likhhon yaar idea de</span>
+          <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mt-0.5">Smart Workspace Gear</span>
         </div>
       </a>
 
@@ -128,8 +109,24 @@
         <a href="#contact" class="text-sm font-semibold text-slate-600 hover:text-slate-950 transition">Contact</a>
       </nav>
 
-      <!-- Header Right Actions -->
+      <!-- Header Actions -->
       <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Country / Currency Selector -->
+        <div class="relative">
+          <label for="currency-select" class="sr-only">Country &amp; Currency</label>
+          <select id="currency-select" aria-label="Country &amp; Currency" class="appearance-none bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-800 text-xs font-bold pl-3 pr-7 py-2.5 rounded-xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-accent transition">
+            <option value="USD" selected>🇺🇸 USD ($)</option>
+            <option value="AED">🇦🇪 UAE (AED)</option>
+            <option value="SAR">🇸🇦 KSA (SAR)</option>
+            <option value="GBP">🇬🇧 UK (GBP £)</option>
+            <option value="EUR">🇪🇺 EUR (€)</option>
+            <option value="HKD">🇭🇰 HKD (HK$)</option>
+          </select>
+          <svg class="w-3.5 h-3.5 text-slate-500 pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+
         <!-- Quick Enquiry Trigger -->
         <a href="#contact" class="inline-flex items-center gap-2 bg-brand-dark hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition active:scale-[0.98]">
           <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -177,7 +174,7 @@
             </h1>
 
             <p class="text-slate-300 text-base sm:text-lg lg:text-xl max-w-2xl leading-relaxed font-normal">
-              Thoughtful desk essentials for your home, office, and everyday setup across the UAE. Starting with our flagship adjustable laptop stand.
+              Thoughtful desk essentials for your home, office, and everyday setup across the UAE &amp; beyond. Starting with our foldable aluminium laptop stand with built-in USB-C hub.
             </p>
 
             <div class="pt-2 flex flex-wrap items-center gap-4">
@@ -215,45 +212,46 @@
               <!-- Decorative Glow -->
               <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-teal-500/30 to-blue-500/20 blur-xl"></div>
 
-              <div class="relative bg-slate-900/80 border border-white/15 backdrop-blur-xl rounded-3xl p-6 sm:p-8 shadow-2xl">
-                <div class="flex items-center justify-between mb-6">
+              <div class="relative bg-slate-900/85 border border-white/15 backdrop-blur-xl rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex items-center justify-between mb-5">
                   <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-500/20 text-teal-300 border border-teal-400/20">
                     Featured Drop
                   </span>
                   <span class="text-xs font-medium text-slate-400">TawakalHub Pick</span>
                 </div>
 
-                <!-- Stylized Vector Illustration of Ergonomic Laptop Stand -->
-                <div class="h-52 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-950 border border-white/10 flex flex-col items-center justify-center relative overflow-hidden mb-6">
-                  <svg class="w-36 h-36 text-teal-300 drop-shadow-lg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Laptop Screen -->
+                <!-- Hero Product Image / Fallback SVG Container -->
+                <div id="hero-visual-container" class="h-56 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-950 border border-white/10 flex flex-col items-center justify-center relative overflow-hidden mb-6">
+                  <svg id="hero-fallback-svg" class="w-36 h-36 text-teal-300 drop-shadow-lg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect x="34" y="22" width="56" height="38" rx="4" transform="rotate(-14 34 22)" fill="#1e293b" stroke="#5eead4" stroke-width="2.5"/>
                     <line x1="42" y1="30" x2="78" y2="21" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
-                    <!-- Laptop Base -->
                     <path d="M36 62L88 49" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
-                    <!-- Adjustable Stand Arm -->
                     <path d="M56 58L44 88H84" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
                     <circle cx="56" cy="58" r="3.5" fill="#14b8a6"/>
                     <circle cx="44" cy="88" r="3" fill="#cbd5e1"/>
                   </svg>
-                  <span class="text-[11px] uppercase tracking-widest text-slate-400 mt-1">Ergonomic Elevation</span>
+                  <span id="hero-fallback-caption" class="text-[11px] uppercase tracking-widest text-slate-400 mt-1">Ergonomic Elevation + USB-C Hub</span>
                 </div>
 
-                <div class="space-y-2">
-                  <h2 class="font-display font-bold text-xl text-white">DeskLift: Foldable Aluminium Laptop Stand with Bult-in USB-C Docking Hub</h2>
-                  <p class="text-sm text-slate-300 leading-relaxed">
-                   <b>One stand.More ports.A tidier desk.</b>
+                <!-- Cleanly Structured Product Copy -->
+                <div>
+                  <h2 class="font-display font-bold text-lg sm:text-xl text-white leading-snug tracking-tight">
+                    DeskLift: Foldable Aluminium Laptop Stand with Built-in USB-C Docking Hub
+                  </h2>
+                  <p class="font-semibold text-white text-sm sm:text-base mt-2">
+                    One stand. More ports. A tidier desk.
+                  </p>
+                  <p class="text-sm text-slate-300 leading-relaxed mt-1.5">
                     DeskLift raises your laptop to a more comfortable viewing angle and adds the ports it's missing.
-                    
                   </p>
                 </div>
 
-                <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+                <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between gap-3">
                   <div>
-                    <span class="block text-[11px] uppercase tracking-wider text-slate-400">Availability</span>
-                    <span class="text-sm font-bold text-teal-300">Open for Enquiries</span>
+                    <span class="block text-[11px] uppercase tracking-wider text-slate-400">Starting Price</span>
+                    <span id="hero-price-display" class="font-display text-base font-bold text-teal-300">$???</span>
                   </div>
-                  <a href="#contact" data-prefill="DeskLift: Foldable Aluminium Laptop Stand with Bult-in USB-C Docking Hub" class="hero-enquire-btn inline-flex items-center gap-1.5 bg-white text-slate-900 hover:bg-teal-50 text-xs font-bold px-4 py-2.5 rounded-xl transition">
+                  <a href="#contact" data-prefill="DeskLift: Foldable Aluminium Laptop Stand with Built-in USB-C Docking Hub" class="hero-enquire-btn inline-flex items-center gap-1.5 bg-white text-slate-900 hover:bg-teal-50 text-xs font-bold px-4 py-2.5 rounded-xl transition shrink-0">
                     <span>Ask Details</span>
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                   </a>
@@ -266,7 +264,7 @@
       </div>
     </section>
 
-    <!-- Value Pillars Bar -->
+    <!-- Store Value Pillars Strip -->
     <section class="bg-white border-b border-slate-200/80 py-8">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -275,8 +273,8 @@
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
             </div>
             <div>
-              <h3 class="font-display font-bold text-sm text-slate-900">Thoughtfully Selected</h3>
-              <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Practical gear built for everyday desk comfort.</p>
+              <h3 class="font-display font-bold text-sm text-slate-900">Ergonomic Design</h3>
+              <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Built for healthier posture and cleaner everyday desks.</p>
             </div>
           </div>
 
@@ -285,28 +283,28 @@
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             </div>
             <div>
-              <h3 class="font-display font-bold text-sm text-slate-900">Serving the UAE</h3>
-              <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Tailored for home &amp; office setups across Emirates.</p>
+              <h3 class="font-display font-bold text-sm text-slate-900">UAE &amp; Global Reach</h3>
+              <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Confirm delivery coverage and arrival times directly.</p>
             </div>
           </div>
 
           <div class="flex items-start gap-3.5">
             <div class="w-10 h-10 rounded-xl bg-teal-50 text-brand-accent flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
             </div>
             <div>
-              <h3 class="font-display font-bold text-sm text-slate-900">Direct Team Support</h3>
-              <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Confirm specs &amp; availability before ordering.</p>
+              <h3 class="font-display font-bold text-sm text-slate-900">Personal Assistance</h3>
+              <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Ask questions about compatibility before placing an order.</p>
             </div>
           </div>
 
           <div class="flex items-start gap-3.5">
             <div class="w-10 h-10 rounded-xl bg-teal-50 text-brand-accent flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
             </div>
             <div>
-              <h3 class="font-display font-bold text-sm text-slate-900">Growing Catalogue</h3>
-              <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">New workspace accessories added regularly.</p>
+              <h3 class="font-display font-bold text-sm text-slate-900">Transparent Enquiry</h3>
+              <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">No automated checkout surprises—verify stock first.</p>
             </div>
           </div>
         </div>
@@ -317,107 +315,88 @@
     <section id="shop" class="py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <!-- Section Header + Dynamic Category Filter -->
+        <!-- Section Header + Category Filter Pills -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-brand-accent">Catalogue</span>
-            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-1">Featured Products</h2>
-            <p class="text-slate-600 mt-2 max-w-2xl">
-              One essential product to begin with. More workspace accessories can be added here whenever you're ready.
+            <span class="text-xs font-extrabold uppercase tracking-widest text-brand-accent">Catalog</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-1.5 tracking-tight">
+              Featured Products
+            </h2>
+            <p class="text-slate-600 mt-2 max-w-xl text-sm sm:text-base">
+              One flagship product to begin with. More workspace essentials can be added here whenever you're ready.
             </p>
           </div>
 
-          <!-- Category Filter Pills (Auto-populated from PRODUCTS) -->
-          <div id="category-filters" class="flex flex-wrap items-center gap-2" aria-label="Filter products by category">
-            <!-- Populated by JS -->
+          <!-- Dynamic Category Filter Bar -->
+          <div id="category-filters" class="flex flex-wrap items-center gap-2" aria-label="Product categories">
+            <!-- Populated dynamically via JS -->
           </div>
         </div>
 
-        <!-- Product Cards Grid -->
-        <div id="products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-          <!-- Dynamically rendered by JavaScript from PRODUCTS array -->
-        </div>
+        <!-- Product Grid (Rendered by JS) -->
+        <div id="products" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
 
-        <!-- Starter Storefront Honest Callout Notice -->
-        <div class="mt-12 bg-amber-50/80 border border-amber-200/90 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4 shadow-sm">
+        <!-- Storefront Notice Callout -->
+        <div class="mt-12 rounded-2xl bg-amber-50/90 border border-amber-200/80 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
           <div class="text-sm text-amber-950 leading-relaxed">
-            <strong class="font-display font-bold">Starter storefront:</strong> Prices, stock, delivery arrangements and payment methods are not confirmed yet. This site currently accepts enquiries only, not online payments.
+            <strong class="font-bold">Starter storefront:</strong> Prices, stock, delivery arrangements, and payment methods are not confirmed yet. This site currently accepts enquiries only, not online payments.
           </div>
         </div>
 
       </div>
     </section>
 
-    <!-- About & Why Shop With Us (Editorial Bento Layout) -->
-    <section id="about" class="py-16 sm:py-24 bg-white border-y border-slate-200/80">
+    <!-- About & Brand Story Section -->
+    <section id="about" class="bg-white py-16 sm:py-24 border-y border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-stretch">
 
-          <!-- Left Card: Brand Story -->
-          <div class="bg-brand-sand border border-slate-200/90 rounded-3xl p-8 sm:p-10 flex flex-col justify-between">
+          <!-- Card 1 -->
+          <div class="rounded-3xl bg-brand-sand border border-slate-200/80 p-8 sm:p-10 flex flex-col justify-between">
             <div>
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-200/70 text-slate-700 text-xs font-bold uppercase tracking-wider mb-5">
-                About TawakalHub
+              <div class="w-12 h-12 rounded-2xl bg-brand-dark text-white flex items-center justify-center mb-6 shadow-sm">
+                <svg class="w-6 h-6 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
               </div>
-              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 leading-tight">
+              <span class="text-xs font-extrabold uppercase tracking-widest text-brand-accent">About TawakalHub</span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-2 tracking-tight">
                 Simple upgrades. Better everyday work.
               </h2>
-              <p class="text-slate-700 text-base sm:text-lg mt-4 leading-relaxed">
-                We're building a collection of practical desk and lifestyle accessories for customers in the UAE.
-              </p>
-              <p class="text-slate-500 text-sm mt-4 leading-relaxed border-l-2 border-slate-300 pl-4 italic">
-                Replace this text with your friend's real brand story and product positioning.
+              <p class="text-slate-700 mt-4 leading-relaxed text-base">
+                We're building a collection of practical desk and lifestyle accessories for customers in the UAE and beyond.
               </p>
             </div>
-
-            <div class="mt-8 pt-6 border-t border-slate-200 flex items-center gap-3 text-xs font-semibold text-slate-500">
-              <span class="w-2.5 h-2.5 rounded-full bg-brand-accent"></span>
-              <span>Focused on ergonomics, clean design &amp; everyday reliability</span>
-            </div>
+            <p class="text-sm text-slate-500 mt-6 pt-5 border-t border-slate-200/80">
+              Replace this text with your real brand story and product positioning.
+            </p>
           </div>
 
-          <!-- Right Card: Why Shop With Us -->
-          <div class="bg-brand-dark text-white rounded-3xl p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-48 h-48 bg-teal-500/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
-
-            <div class="relative z-10">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-teal-300 text-xs font-bold uppercase tracking-wider mb-5">
-                Customer Experience
+          <!-- Card 2 -->
+          <div class="rounded-3xl bg-brand-dark text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute -right-12 -bottom-12 w-48 h-48 rounded-full bg-teal-500/10 blur-2xl pointer-events-none"></div>
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-white/10 text-teal-300 flex items-center justify-center mb-6 border border-white/10">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
               </div>
-              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight">
+              <span class="text-xs font-extrabold uppercase tracking-widest text-teal-300">Customer First</span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-2 tracking-tight">
                 Why Shop With Us?
               </h2>
-              <p class="text-slate-300 text-base sm:text-lg mt-4 leading-relaxed">
-                Discover useful products, ask questions before ordering and check availability directly with our team.
-              </p>
-
-              <div class="mt-6 space-y-3">
-                <div class="flex items-center gap-3 text-sm text-slate-200">
-                  <span class="w-6 h-6 rounded-lg bg-teal-500/20 text-teal-300 flex items-center justify-center shrink-0">✓</span>
-                  <span>Transparent pre-order communication</span>
-                </div>
-                <div class="flex items-center gap-3 text-sm text-slate-200">
-                  <span class="w-6 h-6 rounded-lg bg-teal-500/20 text-teal-300 flex items-center justify-center shrink-0">✓</span>
-                  <span>Direct product compatibility checks</span>
-                </div>
-              </div>
-
-              <p class="text-slate-400 text-sm mt-6 leading-relaxed border-l-2 border-slate-700 pl-4 italic">
-                Add verified shipping, warranty and return details before making promises to customers.
+              <p class="text-slate-300 mt-4 leading-relaxed text-base">
+                Discover useful products, ask questions before ordering, and check availability directly with our team.
               </p>
             </div>
-
-            <div class="mt-8 pt-6 border-t border-white/10 relative z-10">
-              <a href="#contact" class="inline-flex items-center gap-2 text-sm font-bold text-teal-300 hover:text-teal-200 transition">
-                <span>Have a question? Reach out directly</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-              </a>
-            </div>
+            <p class="text-sm text-slate-400 mt-6 pt-5 border-t border-white/10">
+              Add verified shipping, warranty, and return details before making promises to customers.
+            </p>
           </div>
 
         </div>
@@ -427,130 +406,134 @@
     <!-- Delivery & Orders Section -->
     <section id="delivery" class="py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-white border border-slate-200/90 rounded-3xl p-8 sm:p-12 shadow-soft">
+        <div class="rounded-3xl bg-gradient-to-br from-slate-100 via-white to-teal-50/40 border border-slate-200/90 p-8 sm:p-12 shadow-card">
           <div class="max-w-3xl">
-            <span class="text-xs font-bold uppercase tracking-widest text-brand-accent">Logistics</span>
-            <h2 class="font-display font-extrabold text-3xl text-slate-900 mt-1">Delivery &amp; Orders</h2>
-            <p class="text-slate-700 text-base sm:text-lg mt-4 leading-relaxed">
-              Serving customers in the UAE. Contact us to confirm product availability, delivery area, shipping cost and estimated arrival time.
+            <span class="text-xs font-extrabold uppercase tracking-widest text-brand-accent">Logistics</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 mt-1.5 tracking-tight">
+              Delivery &amp; Orders
+            </h2>
+            <p class="text-slate-700 mt-4 text-base sm:text-lg leading-relaxed">
+              Serving customers in the UAE and international destinations. Contact us to confirm product availability, delivery area, shipping cost, and estimated arrival time.
             </p>
-            <p class="text-slate-500 text-sm mt-3">
+            <p class="text-sm text-slate-500 mt-3">
               Delivery terms will be updated once logistics arrangements are finalised.
             </p>
           </div>
 
-          <!-- 3-Step Enquiry Process -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10 pt-8 border-t border-slate-100">
-            <div class="p-5 rounded-2xl bg-brand-sand border border-slate-200/70">
-              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-dark text-white font-display font-bold text-sm mb-3">1</span>
+          <!-- 3-Step Order Flow -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10 pt-8 border-t border-slate-200/80">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/70">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-brand-dark text-white text-xs font-bold mb-3">1</span>
               <h3 class="font-display font-bold text-base text-slate-900">Select Your Item</h3>
-              <p class="text-sm text-slate-600 mt-1">Browse the TawakalHub collection and pick the workspace gear you need.</p>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">Browse the collection and click Enquire Now on the accessory you need.</p>
             </div>
-            <div class="p-5 rounded-2xl bg-brand-sand border border-slate-200/70">
-              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-dark text-white font-display font-bold text-sm mb-3">2</span>
-              <h3 class="font-display font-bold text-base text-slate-900">Send an Enquiry</h3>
-              <p class="text-sm text-slate-600 mt-1">Ask about current pricing, stock availability, and your Emirate/city.</p>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/70">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-brand-accent text-white text-xs font-bold mb-3">2</span>
+              <h3 class="font-display font-bold text-base text-slate-900">Confirm Availability</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">Our team replies with exact pricing, stock status, and delivery options.</p>
             </div>
-            <div class="p-5 rounded-2xl bg-brand-sand border border-slate-200/70">
-              <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-dark text-white font-display font-bold text-sm mb-3">3</span>
-              <h3 class="font-display font-bold text-base text-slate-900">Confirm Delivery</h3>
-              <p class="text-sm text-slate-600 mt-1">Our team confirms shipping costs and estimated delivery directly with you.</p>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/70">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-800 text-white text-xs font-bold mb-3">3</span>
+              <h3 class="font-display font-bold text-base text-slate-900">Arrange Delivery</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">Finalise your preferred delivery location and receive your order.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact & Product Enquiry Section -->
-    <section id="contact" class="py-16 sm:py-24 bg-white border-t border-slate-200/80">
+    <!-- Contact & Enquiry Form Section -->
+    <section id="contact" class="bg-white py-16 sm:py-24 border-t border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
-          <!-- Left Info Column -->
+          <!-- Left Contact Details Column -->
           <div class="lg:col-span-5 space-y-6">
             <div>
-              <span class="text-xs font-bold uppercase tracking-widest text-brand-accent">Get In Touch</span>
-              <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-1">Ask About a Product</h2>
-              <p class="text-slate-600 text-base mt-3 leading-relaxed">
-                Interested in the laptop stand or upcoming TawakalHub gear? Tell us what you need and we'll help you with the next steps.
+              <span class="text-xs font-extrabold uppercase tracking-widest text-brand-accent">Get In Touch</span>
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-1.5 tracking-tight">
+                Ask About a Product
+              </h2>
+              <p class="text-slate-600 mt-3 text-base leading-relaxed">
+                Interested in DeskLift? Tell us what you need and we'll help you with the next steps.
               </p>
             </div>
 
-            <!-- Contact Channel Cards -->
-            <div class="space-y-3.5">
-              <div class="p-4 rounded-2xl bg-brand-sand border border-slate-200/80 flex items-center gap-4">
+            <!-- Contact Info Cards -->
+            <div class="space-y-3.5 pt-2">
+              <div class="flex items-center gap-4 p-4 rounded-2xl bg-brand-sand border border-slate-200/80">
                 <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
                 </div>
                 <div>
-                  <span class="block text-xs font-bold uppercase tracking-wider text-slate-400">WhatsApp</span>
-                  <span id="display-whatsapp" class="text-sm font-semibold text-slate-900">To be added</span>
+                  <p class="text-xs font-bold uppercase tracking-wider text-slate-400">WhatsApp</p>
+                  <p id="display-whatsapp" class="text-sm font-semibold text-slate-900 mt-0.5">To be added</p>
                 </div>
               </div>
 
-              <div class="p-4 rounded-2xl bg-brand-sand border border-slate-200/80 flex items-center gap-4">
+              <div class="flex items-center gap-4 p-4 rounded-2xl bg-brand-sand border border-slate-200/80">
                 <div class="w-11 h-11 rounded-xl bg-teal-100 text-brand-accent flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
                 </div>
                 <div>
-                  <span class="block text-xs font-bold uppercase tracking-wider text-slate-400">Email</span>
-                  <span id="display-email" class="text-sm font-semibold text-slate-900">To be added</span>
+                  <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Email</p>
+                  <p id="display-email" class="text-sm font-semibold text-slate-900 mt-0.5">To be added</p>
                 </div>
               </div>
             </div>
 
-            <p class="text-xs text-slate-500 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200/70">
-              The form prepares an email in the customer's email app after the business email is configured in <code class="font-mono text-slate-700 bg-slate-200/60 px-1.5 py-0.5 rounded">SETTINGS</code>.
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200/70">
+              The form prepares an email in the customer's email app after the business email is configured.
             </p>
           </div>
 
           <!-- Right Enquiry Form Card -->
           <div class="lg:col-span-7">
-            <form id="enquiry" class="bg-brand-sand border border-slate-200 rounded-3xl p-6 sm:p-9 shadow-soft space-y-5">
+            <form id="enquiry" class="bg-brand-sand border border-slate-200/90 rounded-3xl p-6 sm:p-10 shadow-card space-y-5">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label for="name" class="block text-sm font-bold text-slate-800 mb-1.5">Name</label>
+                  <label for="name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Name</label>
                   <input id="name" type="text" required maxlength="100" placeholder="Your full name"
-                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-transparent transition" />
+                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-transparent transition" />
                 </div>
 
                 <div>
-                  <label for="email" class="block text-sm font-bold text-slate-800 mb-1.5">Email</label>
+                  <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Email</label>
                   <input id="email" type="email" required placeholder="you@example.com"
-                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-transparent transition" />
+                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-transparent transition" />
                 </div>
               </div>
 
               <div>
-                <label for="product" class="block text-sm font-bold text-slate-800 mb-1.5">Product</label>
-                <div class="relative">
-                  <select id="product"
-                    class="w-full appearance-none px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-transparent transition pr-10">
-                    <!-- Options populated dynamically from PRODUCTS -->
-                  </select>
-                  <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-500">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-                  </div>
-                </div>
+                <label for="product" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Product</label>
+                <select id="product"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-transparent transition">
+                </select>
               </div>
 
               <div>
-                <label for="message" class="block text-sm font-bold text-slate-800 mb-1.5">Message</label>
-                <textarea id="message" required maxlength="1500" rows="4" placeholder="Ask about pricing, delivery area in the UAE, or availability..."
-                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-transparent transition"></textarea>
+                <label for="message" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Message</label>
+                <textarea id="message" required maxlength="1500" rows="4" placeholder="Ask about pricing, delivery or availability"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-transparent transition resize-y"></textarea>
               </div>
 
               <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <button type="submit"
-                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-dark hover:bg-brand-accent text-white font-bold px-7 py-3.5 rounded-xl shadow-md transition duration-200 cursor-pointer active:scale-[0.98]">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                  class="inline-flex items-center justify-center gap-2 bg-brand-dark hover:bg-brand-accent text-white font-bold text-sm px-7 py-3.5 rounded-xl shadow-sm transition active:scale-[0.98] cursor-pointer">
                   <span>Prepare Enquiry</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
                 </button>
-              </div>
 
-              <p id="status" role="status" class="text-xs sm:text-sm font-medium text-slate-500 bg-white px-4 py-3 rounded-xl border border-slate-200/80">
-                Business email must be configured before use.
-              </p>
+                <p id="status" role="status" class="text-xs sm:text-sm font-medium text-slate-500">
+                  Business email must be configured before use.
+                </p>
+              </div>
             </form>
           </div>
 
@@ -559,54 +542,45 @@
     </section>
   </main>
 
-  <!-- Modern Multi-Column Footer -->
+  <!-- Modern Dark Footer -->
   <footer class="bg-brand-dark text-slate-300 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-slate-800">
-        <!-- Brand Column -->
-        <div class="space-y-3">
-          <a href="#home" class="inline-flex items-center gap-2">
-            <span class="font-display font-extrabold text-xl text-white tracking-tight">
-              Tawakal<span class="text-teal-400">Hub</span>
-            </span>
-          </a>
-          <p class="text-sm text-slate-400 max-w-xs leading-relaxed">
-            Smart desk accessories and thoughtful workspace essentials curated for modern setups in the UAE.
-          </p>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-white/10 text-teal-400 flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6h16" />
+              <path d="M12 6v13" />
+              <path d="M7 12h10" stroke-opacity="0.65" />
+            </svg>
+          </div>
+          <div>
+            <strong class="font-display font-extrabold text-lg text-white tracking-tight">TawakalHub</strong>
+            <p class="text-xs text-slate-400">Smart Desk Essentials • UAE</p>
+          </div>
         </div>
 
-        <!-- Quick Links -->
-        <div>
-          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-3">Navigation</h3>
-          <ul class="space-y-2 text-sm text-slate-400">
-            <li><a href="#shop" class="hover:text-teal-400 transition">Featured Products</a></li>
-            <li><a href="#about" class="hover:text-teal-400 transition">About TawakalHub</a></li>
-            <li><a href="#delivery" class="hover:text-teal-400 transition">Delivery &amp; Orders</a></li>
-            <li><a href="#contact" class="hover:text-teal-400 transition">Product Enquiry</a></li>
-          </ul>
-        </div>
-
-        <!-- Storefront Note -->
-        <div>
-          <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-3">UAE Storefront</h3>
-          <p class="text-sm text-slate-400 leading-relaxed">
-            Currently operating via direct customer enquiries. Reach out to confirm stock, specifications, and delivery details.
-          </p>
-        </div>
+        <nav aria-label="Footer menu" class="flex flex-wrap gap-6 text-sm font-medium text-slate-400">
+          <a href="#home" class="hover:text-white transition">Home</a>
+          <a href="#shop" class="hover:text-white transition">Shop</a>
+          <a href="#about" class="hover:text-white transition">About</a>
+          <a href="#delivery" class="hover:text-white transition">Delivery</a>
+          <a href="#contact" class="hover:text-white transition">Contact</a>
+        </nav>
       </div>
 
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-400">
         <p>© <span id="year"></span> TawakalHub. Demo storefront; brand and product information pending confirmation.</p>
-        <p class="text-slate-500">Designed for TawakalHub UAE</p>
+        <p class="text-slate-500">Enquiry-only preview storefront</p>
       </div>
     </div>
   </footer>
 
-  <!-- Quick View Modal (Optional Designer Touch for inspecting items) -->
+  <!-- Quick View Modal -->
   <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 animate-[fadeIn_0.2s_ease-out]">
-      <div class="relative h-56 bg-gradient-to-br from-slate-100 via-teal-50/50 to-slate-200 flex items-center justify-center">
-        <button id="close-modal-btn" type="button" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-700 flex items-center justify-center shadow-sm transition">
+      <div id="modal-visual-box" class="relative h-60 bg-gradient-to-br from-slate-100 via-teal-50/50 to-slate-200 flex items-center justify-center overflow-hidden">
+        <button id="close-modal-btn" type="button" aria-label="Close modal" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-700 flex items-center justify-center shadow-sm transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
         <div id="modal-art" class="text-7xl select-none">💻</div>
@@ -616,12 +590,13 @@
           <span id="modal-category" class="text-xs font-extrabold uppercase tracking-wider text-brand-accent">Desk Essentials</span>
           <span id="modal-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Available for Enquiry</span>
         </div>
-        <h3 id="modal-title" class="font-display font-extrabold text-2xl text-slate-900 mt-2">Product Name</h3>
-        <p id="modal-desc" class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed"></p>
+        <h3 id="modal-title" class="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-2 leading-snug tracking-tight">Product Name</h3>
+        <p id="modal-tagline" class="font-bold text-slate-900 text-sm sm:text-base mt-2 hidden"></p>
+        <p id="modal-desc" class="text-slate-600 text-sm sm:text-base mt-1.5 leading-relaxed"></p>
         <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-4">
           <div>
             <span class="block text-xs text-slate-400 font-medium">Pricing</span>
-            <span id="modal-price" class="font-display font-extrabold text-lg text-slate-900">Price on enquiry</span>
+            <span id="modal-price" class="font-display font-extrabold text-lg text-slate-900">$???</span>
           </div>
           <a id="modal-enquire-btn" href="#contact" class="inline-flex items-center gap-2 bg-brand-dark hover:bg-brand-accent text-white font-bold text-sm px-6 py-3 rounded-xl transition">
             <span>Enquire Now</span>
@@ -634,7 +609,7 @@
 
   <script>
     // =========================================================================
-    // EDIT THESE SETTINGS FIRST. Never put secret keys or payment credentials here.
+    // 1. EDIT THESE SETTINGS FIRST. Never put secret keys or payment credentials here.
     // =========================================================================
     const SETTINGS = {
       brand: 'TawakalHub',
@@ -642,26 +617,67 @@
       whatsappNumber: ''
     };
 
+    // === CTRL+F: HERO_IMAGE ===
+    // Upload your image to your GitHub repo and type its filename below (e.g. 'desklift.jpg').
+    // Leave '' to keep the sleek vector illustration until your image is uploaded.
+    const HERO_IMAGE = '';
+
     // =========================================================================
-    // ADD MORE PRODUCTS HERE LATER: copy an object and change its values.
+    // 2. ADD MORE PRODUCTS HERE LATER: copy an object and change its values.
+    // Set priceUSD: null to display "$???" (or set a USD number like 49.99 to auto-convert)
     // =========================================================================
     const PRODUCTS = [
       {
-        id: 'laptop-stand',
-        name: 'Adjustable Laptop Stand',
+        id: 'desklift-stand',
+        name: 'DeskLift: Foldable Aluminium Laptop Stand with Built-in USB-C Docking Hub',
         category: 'Desk Essentials',
-        description: 'A practical stand for a more comfortable desk setup. Exact material, dimensions and compatibility to be confirmed.',
-        priceAED: null,
+        tagline: 'One stand. More ports. A tidier desk.',
+        description: 'DeskLift raises your laptop to a more comfortable viewing angle and adds the ports it\'s missing.',
+        priceUSD: null,
+
+        // === CTRL+F: PRODUCT_IMAGE ===
+        // Put your uploaded GitHub image filename here (e.g. 'desklift.jpg'). Leave '' for emoji fallback.
+        image: '',
+
         emoji: '💻',
         available: true
       }
     ];
+
+    // Country / Currency Rates (relative to 1 USD)
+    const CURRENCIES = {
+      USD: { symbol: '$', rate: 1 },
+      AED: { symbol: 'AED ', rate: 3.67 },
+      SAR: { symbol: 'SAR ', rate: 3.75 },
+      GBP: { symbol: '£', rate: 0.79 },
+      EUR: { symbol: '€', rate: 0.92 },
+      HKD: { symbol: 'HK$', rate: 7.80 }
+    };
+
+    let activeCurrency = 'USD';
+    let currentModalItem = null;
 
     // DOM References
     const productBox = document.getElementById('products');
     const productSelect = document.getElementById('product');
     const categoryFilters = document.getElementById('category-filters');
     const statusEl = document.getElementById('status');
+    const currencySelect = document.getElementById('currency-select');
+    const heroPriceDisplay = document.getElementById('hero-price-display');
+
+    // Load Hero Image dynamically if HERO_IMAGE is provided
+    if (HERO_IMAGE && HERO_IMAGE.trim() !== '') {
+      const heroContainer = document.getElementById('hero-visual-container');
+      const heroImg = document.createElement('img');
+      heroImg.src = HERO_IMAGE.trim();
+      heroImg.alt = 'DeskLift: Foldable Aluminium Laptop Stand with Built-in USB-C Docking Hub';
+      heroImg.className = 'w-full h-full object-cover';
+      heroImg.onload = () => {
+        document.getElementById('hero-fallback-svg')?.remove();
+        document.getElementById('hero-fallback-caption')?.remove();
+        heroContainer.appendChild(heroImg);
+      };
+    }
 
     // Sync contact display placeholders if configured in SETTINGS
     if (SETTINGS.businessEmail) {
@@ -672,9 +688,20 @@
       document.getElementById('display-whatsapp').textContent = SETTINGS.whatsappNumber;
     }
 
-    // Helper: Format AED price cleanly
-    function formatPrice(priceAED) {
-      return priceAED === null ? 'Price on enquiry' : `AED ${Number(priceAED).toFixed(2)}`;
+    // Helper: Format Price (shows "$???" when priceUSD is null)
+    function formatPrice(priceUSD) {
+      const curr = CURRENCIES[activeCurrency] || CURRENCIES.USD;
+      if (priceUSD === null || priceUSD === undefined || isNaN(priceUSD)) {
+        return `${curr.symbol}???`;
+      }
+      return `${curr.symbol}${(Number(priceUSD) * curr.rate).toFixed(2)}`;
+    }
+
+    // Update Hero Card Price
+    function updateHeroPrice() {
+      if (heroPriceDisplay && PRODUCTS.length > 0) {
+        heroPriceDisplay.textContent = formatPrice(PRODUCTS[0].priceUSD);
+      }
     }
 
     // Helper: Preselect product & smoothly focus enquiry form
@@ -684,7 +711,7 @@
       }
       const messageField = document.getElementById('message');
       if (messageField && !messageField.value.trim()) {
-        messageField.placeholder = `Hi ${SETTINGS.brand}, I would like to ask about pricing, specs, and delivery for the ${productName}...`;
+        messageField.placeholder = `Hi ${SETTINGS.brand}, I would like to ask about pricing (${activeCurrency}), specs, and delivery for ${productName}...`;
       }
     }
 
@@ -703,13 +730,43 @@
     const modal = document.getElementById('quick-view-modal');
     const closeModalBtn = document.getElementById('close-modal-btn');
     const modalEnquireBtn = document.getElementById('modal-enquire-btn');
+    const modalVisualBox = document.getElementById('modal-visual-box');
 
     function openQuickView(item) {
-      document.getElementById('modal-art').textContent = item.emoji || '📦';
+      currentModalItem = item;
+
+      // Reset modal visual to emoji or image if provided
+      const existingModalImg = modalVisualBox.querySelector('img');
+      if (existingModalImg) existingModalImg.remove();
+
+      const modalArt = document.getElementById('modal-art');
+      modalArt.textContent = item.emoji || '📦';
+      modalArt.style.display = 'block';
+
+      if (item.image && item.image.trim() !== '') {
+        const mImg = document.createElement('img');
+        mImg.src = item.image.trim();
+        mImg.alt = item.name;
+        mImg.className = 'w-full h-full object-cover';
+        mImg.onload = () => {
+          modalArt.style.display = 'none';
+          modalVisualBox.appendChild(mImg);
+        };
+      }
+
       document.getElementById('modal-category').textContent = item.category;
       document.getElementById('modal-title').textContent = item.name;
+
+      const modalTagline = document.getElementById('modal-tagline');
+      if (item.tagline) {
+        modalTagline.textContent = item.tagline;
+        modalTagline.classList.remove('hidden');
+      } else {
+        modalTagline.classList.add('hidden');
+      }
+
       document.getElementById('modal-desc').textContent = item.description;
-      document.getElementById('modal-price').textContent = formatPrice(item.priceAED);
+      document.getElementById('modal-price').textContent = formatPrice(item.priceUSD);
 
       const badge = document.getElementById('modal-badge');
       if (item.available) {
@@ -730,6 +787,7 @@
     }
 
     function closeQuickView() {
+      currentModalItem = null;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
@@ -787,23 +845,35 @@
         // Top Floating Status Pill
         const statusPill = document.createElement('span');
         statusPill.className = item.available
-          ? 'absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-bold bg-white/90 text-emerald-700 shadow-sm backdrop-blur-sm'
-          : 'absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-bold bg-white/90 text-slate-600 shadow-sm backdrop-blur-sm';
+          ? 'absolute top-4 left-4 z-10 px-3 py-1 rounded-full text-[11px] font-bold bg-white/90 text-emerald-700 shadow-sm backdrop-blur-sm'
+          : 'absolute top-4 left-4 z-10 px-3 py-1 rounded-full text-[11px] font-bold bg-white/90 text-slate-600 shadow-sm backdrop-blur-sm';
         statusPill.textContent = item.available ? '● Enquiry Open' : 'Coming Soon';
 
         // Quick View Button on Card
         const quickBtn = document.createElement('button');
         quickBtn.type = 'button';
-        quickBtn.className = 'absolute top-4 right-4 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/90 hover:bg-white text-slate-800 shadow-sm opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition duration-200 cursor-pointer';
+        quickBtn.className = 'absolute top-4 right-4 z-10 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/90 hover:bg-white text-slate-800 shadow-sm opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition duration-200 cursor-pointer';
         quickBtn.textContent = 'Quick View';
         quickBtn.addEventListener('click', () => openQuickView(item));
 
-        // Product Emoji / Visual
+        // Product Emoji Fallback
         const visual = document.createElement('div');
         visual.className = 'text-7xl sm:text-8xl transform group-hover:scale-110 transition-transform duration-300 select-none';
         visual.textContent = item.emoji;
 
         art.append(statusPill, quickBtn, visual);
+
+        // If user added an image filename in PRODUCTS[i].image, render it cleanly
+        if (item.image && item.image.trim() !== '') {
+          const img = document.createElement('img');
+          img.src = item.image.trim();
+          img.alt = item.name;
+          img.className = 'w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500';
+          img.onload = () => {
+            visual.remove();
+            art.appendChild(img);
+          };
+        }
 
         // Card Content Body
         const body = document.createElement('div');
@@ -816,14 +886,22 @@
         tag.textContent = item.category;
 
         const title = document.createElement('h3');
-        title.className = 'font-display font-bold text-xl text-slate-900 mt-1.5 group-hover:text-brand-accent transition-colors';
+        title.className = 'font-display font-bold text-lg sm:text-xl text-slate-900 mt-1.5 group-hover:text-brand-accent transition-colors leading-snug tracking-tight';
         title.textContent = item.name;
 
-        const desc = document.createElement('p');
-        desc.className = 'text-sm text-slate-600 mt-2.5 leading-relaxed';
-        desc.textContent = item.description;
+        topInfo.append(tag, title);
 
-        topInfo.append(tag, title, desc);
+        if (item.tagline) {
+          const tagline = document.createElement('p');
+          tagline.className = 'font-bold text-slate-900 text-sm mt-2';
+          tagline.textContent = item.tagline;
+          topInfo.appendChild(tagline);
+        }
+
+        const desc = document.createElement('p');
+        desc.className = 'text-sm text-slate-600 mt-1.5 leading-relaxed';
+        desc.textContent = item.description;
+        topInfo.appendChild(desc);
 
         // Card Footer (Price + Enquire CTA)
         const footerRow = document.createElement('div');
@@ -832,15 +910,15 @@
         const priceWrap = document.createElement('div');
         const priceLabel = document.createElement('span');
         priceLabel.className = 'block text-[11px] uppercase tracking-wider text-slate-400 font-semibold';
-        priceLabel.textContent = 'Pricing';
+        priceLabel.textContent = `Price (${activeCurrency})`;
 
         const price = document.createElement('p');
         price.className = 'font-display font-extrabold text-base sm:text-lg text-slate-900';
-        price.textContent = formatPrice(item.priceAED);
+        price.textContent = formatPrice(item.priceUSD);
         priceWrap.append(priceLabel, price);
 
         const link = document.createElement('a');
-        link.className = 'inline-flex items-center justify-center gap-1.5 bg-brand-dark hover:bg-brand-accent text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition active:scale-[0.98]';
+        link.className = 'inline-flex items-center justify-center gap-1.5 bg-brand-dark hover:bg-brand-accent text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition active:scale-[0.98] shrink-0';
         link.href = '#contact';
         link.innerHTML = `<span>Enquire Now</span><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>`;
         link.addEventListener('click', () => {
@@ -854,10 +932,21 @@
       }
     }
 
-    // Initialize Products, Filters, and Footer Year
+    // Currency Switcher Event
+    currencySelect.addEventListener('change', (e) => {
+      activeCurrency = e.target.value;
+      updateHeroPrice();
+      renderProducts();
+      if (currentModalItem) {
+        document.getElementById('modal-price').textContent = formatPrice(currentModalItem.priceUSD);
+      }
+    });
+
+    // Initialize Products, Filters, Hero Price, and Footer Year
     populateProductSelect();
     renderCategoryFilters();
     renderProducts();
+    updateHeroPrice();
     document.getElementById('year').textContent = new Date().getFullYear();
 
     // Hero Featured Card Enquire Button handler
@@ -880,7 +969,7 @@
       });
     });
 
-    // Enquiry Form Submission (Preserves original mailto: workflow)
+    // Enquiry Form Submission
     document.getElementById('enquiry').addEventListener('submit', (e) => {
       e.preventDefault();
 
@@ -902,7 +991,7 @@
       }
 
       const subject = 'Product enquiry: ' + product;
-      const body = `Name: ${name}\nEmail: ${email}\nProduct: ${product}\nMessage: ${message}`;
+      const body = `Name: ${name}\nEmail: ${email}\nProduct: ${product}\nCurrency: ${activeCurrency}\nMessage: ${message}`;
 
       window.location.href = `mailto:${encodeURIComponent(SETTINGS.businessEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
