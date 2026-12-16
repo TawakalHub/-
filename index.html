@@ -238,7 +238,7 @@
                   <h2 class="font-display font-bold text-lg sm:text-xl text-white leading-snug tracking-tight">
                     DeskLift: Foldable Aluminium Laptop Stand with Built-in USB-C Docking Hub
                   </h2>
-                  <p class="font-semibold text-white text-sm sm:text-base mt-2">
+                  <p class="font-bold text-white text-sm sm:text-base mt-2">
                     One stand. More ports. A tidier desk.
                   </p>
                   <p class="text-sm text-slate-300 leading-relaxed mt-1.5">
@@ -304,7 +304,7 @@
             </div>
             <div>
               <h3 class="font-display font-bold text-sm text-slate-900">Transparent Enquiry</h3>
-              <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">No automated checkout surprises—verify stock first.</p>
+              <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Clear communication and stock verification before dispatch.</p>
             </div>
           </div>
         </div>
@@ -606,13 +606,13 @@
     };
 
     // === CTRL+F: HERO_IMAGE ===
-    // Upload your image to your GitHub repo and type its filename below (e.g. 'al-standhub.jpg').
+    // Upload your image to your repo and type its filename below (e.g. 'al-standhub.jpg').
     // Leave '' to keep the sleek vector illustration until your image is uploaded.
     const HERO_IMAGE = 'al-standhub.jpg';
 
     // =========================================================================
     // 2. ADD MORE PRODUCTS HERE LATER: copy an object and change its values.
-    // Set priceUSD: null to display "$???" (or set a USD number like 78 to auto-convert)
+    // Set priceUSD: null to display symbol + "???" (or set a USD number like 78 to auto-convert)
     // =========================================================================
     const PRODUCTS = [
       {
@@ -620,11 +620,11 @@
         name: 'DeskLift: Foldable Aluminium Laptop Stand with Built-in USB-C Docking Hub',
         category: 'Desk Essentials',
         tagline: 'One stand. More ports. A tidier desk.',
-        description: 'DeskLift raises your laptop to a more comfortable viewing angle and adds the ports it\'s missing.',
+        description: "DeskLift raises your laptop to a more comfortable viewing angle and adds the ports it's missing.",
         priceUSD: 78,
 
         // === CTRL+F: PRODUCT_IMAGE ===
-        // Put your uploaded GitHub image filename here (e.g. 'al-standhub.jpg'). Leave '' for emoji fallback.
+        // Put your uploaded image filename here (e.g. 'al-standhub.jpg'). Leave '' for emoji fallback.
         image: 'al-standhub.jpg',
 
         emoji: '💻',
@@ -663,6 +663,14 @@
       heroImg.onload = () => {
         document.getElementById('hero-fallback-svg')?.remove();
         document.getElementById('hero-fallback-caption')?.remove();
+        heroContainer.innerHTML = '';
+        heroContainer.appendChild(heroImg);
+      };
+      heroImg.onerror = () => {
+        // Keep the clean fallback SVG if image is not yet available
+      };
+    }
+
     // Sync contact display cards automatically when configured in SETTINGS
     const directContactCards = document.getElementById('direct-contact-cards');
     if (SETTINGS.businessEmail && SETTINGS.businessEmail.trim() !== '') {
@@ -676,13 +684,14 @@
       directContactCards.classList.remove('hidden');
     }
 
-    // Helper: Format Price (shows "$???" when priceUSD is null)
+    // Helper: Format Price (converts USD using activeCurrency rate, or shows symbol + "???" if null)
     function formatPrice(priceUSD) {
       const curr = CURRENCIES[activeCurrency] || CURRENCIES.USD;
       if (priceUSD === null || priceUSD === undefined || isNaN(priceUSD)) {
         return `${curr.symbol}???`;
       }
-      return `${curr.symbol}${(Number(priceUSD) * curr.rate).toFixed(2)}`;
+      const converted = (Number(priceUSD) * curr.rate).toFixed(2);
+      return `${curr.symbol}${converted}`;
     }
 
     // Update Hero Card Price
@@ -692,7 +701,7 @@
       }
     }
 
-    // Helper: Preselect product & smoothly focus enquiry form
+    // Helper: Preselect product & update enquiry prompt with selected currency
     function selectProductForEnquiry(productName) {
       if (productSelect) {
         productSelect.value = productName;
