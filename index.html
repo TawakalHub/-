@@ -777,9 +777,17 @@
       gap: 18px;
     }
 
-    .footer-links a:hover {
+    .footer-links a:hover,
+    .footer-contact a:hover {
       color: var(--text);
       text-decoration: underline;
+    }
+
+    .footer-contact {
+      margin: 12px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
     }
 
     .footer-bottom {
@@ -876,24 +884,18 @@
             <g transform="translate(56, 56)">
               <rect x="24" y="0" width="232" height="148" rx="10" fill="#0b0f14" stroke="#475569" stroke-width="2" />
               <rect x="33" y="9" width="214" height="130" rx="4" fill="url(#screenGrad)" />
-              <!-- Subtle UI bars on screen -->
               <rect x="52" y="28" width="76" height="10" rx="5" fill="#2dd4bf" opacity="0.85" />
               <rect x="52" y="48" width="142" height="8" rx="4" fill="#475569" />
               <rect x="52" y="64" width="118" height="8" rx="4" fill="#334155" />
               <rect x="52" y="90" width="176" height="32" rx="6" fill="#1e293b" stroke="#334155" />
-
-              <!-- Laptop base tilted -->
               <polygon points="16,152 264,152 284,174 0,174" fill="url(#aluGrad)" />
             </g>
 
             <!-- Foldable Aluminium Stand with Built-in Hub -->
             <g transform="translate(76, 226)">
-              <!-- Angled riser struts -->
               <polygon points="18,4 38,4 64,66 44,66" fill="#94a3b8" />
               <polygon points="212,4 232,4 206,66 186,66" fill="#94a3b8" />
-              <!-- Base Hub Bar -->
               <rect x="10" y="64" width="230" height="24" rx="6" fill="url(#aluGrad)" />
-              <!-- Hub Ports (HDMI, USB-A, USB-C, SD/TF) -->
               <rect x="28" y="72" width="24" height="8" rx="2" fill="#0f172a" />
               <rect x="62" y="71" width="20" height="10" rx="2" fill="#0f172a" />
               <rect x="92" y="71" width="20" height="10" rx="2" fill="#0f172a" />
@@ -905,13 +907,10 @@
 
             <!-- Magnetic Phone Stand -->
             <g transform="translate(362, 168)">
-              <!-- Stand arm and base -->
               <rect x="24" y="138" width="68" height="8" rx="4" fill="url(#aluGrad)" />
               <polygon points="52,78 64,78 62,138 54,138" fill="#94a3b8" />
-              <!-- Phone body -->
               <rect x="22" y="12" width="72" height="114" rx="12" fill="#0b0f14" stroke="#64748b" stroke-width="2" />
               <rect x="27" y="17" width="62" height="104" rx="8" fill="#1e293b" />
-              <!-- Magnetic ring indicator -->
               <circle cx="58" cy="69" r="18" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="4 3" />
             </g>
 
@@ -1315,8 +1314,8 @@
 
           <details class="faq-item">
             <summary>What warranty is included?</summary>
-            <p>
-              Both the Desk Setup Bundle hub electronics and Custom LED Sign power/dimmer components are covered by a 12-month hardware fault warranty against manufacturing defects.
+            <p id="warrantyAnswer">
+              Both the Desk Setup Bundle hub electronics and Custom LED Sign power/dimmer components are covered against manufacturing defects. Exact warranty coverage terms are confirmed on your order invoice prior to payment.
             </p>
           </details>
         </div>
@@ -1340,8 +1339,8 @@
             </span>
             <span class="brand-name">TAWAKAL<span>HUB</span></span>
           </a>
-          <p style="margin: 6px 0 0; max-width: 360px;">
-            Desk setup hardware and custom made-to-order LED studio signs. Direct order support via WhatsApp.
+          <p style="margin: 6px 0 0; max-width: 380px;">
+            Desk setup hardware and custom made-to-order LED studio signs. Direct order support via WhatsApp and email.
           </p>
         </div>
 
@@ -1353,9 +1352,13 @@
             <a href="#trust">Shipping &amp; Returns</a>
             <a href="#faq">Warranty &amp; FAQ</a>
           </div>
-          <p style="margin: 12px 0 0;">
-            Direct WhatsApp: <a href="#" id="footerWhatsAppLink" style="text-decoration: underline;">Message TawakalHub</a>
-          </p>
+          <div class="footer-contact">
+            <span>WhatsApp: <a href="#" id="footerWhatsAppLink">+852 5688 0991</a></span>
+            <span>•</span>
+            <span>Email: <a href="mailto:tawakalhub@gmail.com">tawakalhub@gmail.com</a></span>
+            <span>•</span>
+            <span>Instagram: <a href="https://instagram.com/tawakalhub" target="_blank" rel="noopener noreferrer">@tawakalhub</a></span>
+          </div>
         </div>
       </div>
 
@@ -1373,7 +1376,7 @@
     /**
      * ========================================================================
      * CENTRAL STORE CONFIGURATION
-     * Edit all base USD prices, exchange rates, and WhatsApp settings here.
+     * Edit prices, warranty text, exchange rates, and contact details here.
      * ========================================================================
      */
     const CONFIG = {
@@ -1381,15 +1384,21 @@
 
       /* CONFIRM COUNTRY CODE BEFORE LAUNCH */
       whatsappNumber: "85256880991",
+      email: "tawakalhub@gmail.com",
+      instagramHandle: "tawakalhub",
 
       baseCurrency: "USD",
 
-      // Base prices in USD (change these numbers to update prices site-wide)
+      // Base prices in USD (change these numbers once supplier quotes are finalized)
       prices: {
         bundle: 79.99,
         sign60cm: 149,
         sign80cm: 189
       },
+
+      // Set warrantyDuration (e.g., "12-month") once confirmed with your supplier,
+      // or leave as "" to show the general pre-invoice confirmation wording.
+      warrantyDuration: "",
 
       // Approximate display conversion rates relative to 1 USD
       currencies: {
@@ -1402,12 +1411,8 @@
       }
     };
 
-    // State
     let activeCurrency = CONFIG.baseCurrency;
 
-    /**
-     * Format a USD amount into the currently selected display currency.
-     */
     function formatPrice(usdAmount, currencyCode = activeCurrency) {
       const cfg = CONFIG.currencies[currencyCode] || CONFIG.currencies.USD;
       const converted = usdAmount * cfg.rate;
@@ -1422,11 +1427,7 @@
       return `${cfg.symbol}${formattedNumber}`;
     }
 
-    /**
-     * Refresh all visible prices across the page when currency changes.
-     */
     function updateAllPrices() {
-      // Update static elements with data-price-usd attribute
       document.querySelectorAll("[data-price-usd]").forEach((el) => {
         const usd = parseFloat(el.getAttribute("data-price-usd"));
         if (!Number.isNaN(usd)) {
@@ -1434,7 +1435,6 @@
         }
       });
 
-      // Update Custom Sign size toggle labels & active display price
       const p60 = formatPrice(CONFIG.prices.sign60cm);
       const p80 = formatPrice(CONFIG.prices.sign80cm);
 
@@ -1448,18 +1448,13 @@
       signPriceEl.textContent = formatPrice(activeSignUsd);
     }
 
-    /**
-     * Build a clean WhatsApp URL with prefilled text and open it.
-     */
     function openWhatsApp(messageText) {
       const cleanNumber = CONFIG.whatsappNumber.replace(/\D/g, "");
       const url = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(messageText)}`;
       window.open(url, "_blank", "noopener,noreferrer");
     }
 
-    // Initialize interactive controls
     document.addEventListener("DOMContentLoaded", () => {
-      // Footer year
       document.getElementById("currentYear").textContent = new Date().getFullYear();
 
       // Sync initial prices from CONFIG
@@ -1468,6 +1463,12 @@
         bundlePriceEl.setAttribute("data-price-usd", CONFIG.prices.bundle);
       }
       updateAllPrices();
+
+      // Sync warranty FAQ text from CONFIG.warrantyDuration
+      const warrantyEl = document.getElementById("warrantyAnswer");
+      if (warrantyEl && CONFIG.warrantyDuration.trim()) {
+        warrantyEl.textContent = `Both the Desk Setup Bundle hub electronics and Custom LED Sign power/dimmer components are covered by a ${CONFIG.warrantyDuration.trim()} hardware warranty against manufacturing defects.`;
+      }
 
       // Currency selector listener
       const currencySelector = document.getElementById("currencySelector");
@@ -1486,7 +1487,7 @@
         openWhatsApp(quickGreeting);
       });
 
-      // Custom LED Sign live preview (text + colour + size price)
+      // Custom LED Sign live preview
       const signTextInput = document.getElementById("signText");
       const ledPreviewText = document.getElementById("ledPreviewText");
       const signColorSelect = document.getElementById("signColor");
