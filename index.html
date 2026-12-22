@@ -357,6 +357,128 @@
     }
 
     /* ==========================================================================
+       PRODUCT IMAGE CAROUSEL / SLIDER
+       ========================================================================== */
+    .product-gallery {
+      position: relative;
+      margin-block: 16px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #f8f9fa;
+      border: 1px solid var(--border-light);
+      aspect-ratio: 4 / 3;
+      user-select: none;
+    }
+
+    .gallery-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .gallery-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+    }
+
+    .gallery-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .gallery-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(6px);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .gallery-arrow:hover {
+      background: #ffffff;
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .gallery-arrow.prev {
+      left: 10px;
+    }
+
+    .gallery-arrow.next {
+      right: 10px;
+    }
+
+    .gallery-counter {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      background: rgba(15, 20, 25, 0.72);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .gallery-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(15, 20, 25, 0.55);
+      backdrop-filter: blur(4px);
+    }
+
+    .gallery-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .gallery-dot.active {
+      width: 18px;
+      border-radius: 999px;
+      background: #ffffff;
+    }
+
+    .product-gallery.is-single .gallery-arrow,
+    .product-gallery.is-single .gallery-dots,
+    .product-gallery.is-single .gallery-counter {
+      display: none;
+    }
+
+    /* ==========================================================================
        DESKLIFT LINEUP & ACCESSORIES GRID
        ========================================================================== */
     .product-lineup-grid {
@@ -407,13 +529,6 @@
       background: #e6f4f1;
       color: #0b6e65;
       border-color: rgba(13, 148, 136, 0.25);
-    }
-
-    .product-visual-mini {
-      background: #0f1419;
-      border-radius: var(--radius-md);
-      padding: 16px;
-      border: 1px solid #26313f;
     }
 
     .product-desc {
@@ -1085,19 +1200,13 @@
                 <span class="product-tag">For Travel</span>
               </div>
 
-              <div class="product-visual-mini" style="margin-block: 16px;">
-                <svg viewBox="0 0 360 110" role="img" aria-label="DeskLift Travel slim foldable stand with USB-C, HDMI, USB, and SD/TF card slots">
-                  <polygon points="34,76 118,24 132,32 54,84" fill="#cbd5e1" />
-                  <polygon points="326,76 242,24 228,32 306,84" fill="#94a3b8" />
-                  <rect x="28" y="76" width="304" height="18" rx="5" fill="#e2e8f0" />
-                  <!-- Ports: HDMI, USB-A, USB-C, SD, TF -->
-                  <rect x="48" y="81" width="22" height="7" rx="1.5" fill="#0f172a" />
-                  <rect x="82" y="80" width="18" height="9" rx="1.5" fill="#0f172a" />
-                  <rect x="110" y="80" width="18" height="9" rx="1.5" fill="#0f172a" />
-                  <rect x="140" y="82" width="14" height="5" rx="2.5" fill="#2dd4bf" />
-                  <rect x="174" y="81" width="24" height="7" rx="1" fill="#0f172a" />
-                  <rect x="208" y="82" width="15" height="5" rx="1" fill="#0f172a" />
-                </svg>
+              <!-- Image Gallery (al-standhub.jpg — ready for more slides anytime) -->
+              <div class="product-gallery" id="galleryTravel" role="region" aria-label="DeskLift Travel product photos">
+                <div class="gallery-track"></div>
+                <span class="gallery-counter"></span>
+                <button type="button" class="gallery-arrow prev" aria-label="Previous photo">&#8249;</button>
+                <button type="button" class="gallery-arrow next" aria-label="Next photo">&#8250;</button>
+                <div class="gallery-dots" role="tablist" aria-label="Choose photo slide"></div>
               </div>
 
               <p class="product-desc" style="margin-bottom: 14px;">
@@ -1135,24 +1244,17 @@
                 <span class="product-tag product-tag-pro">For Desk Setup</span>
               </div>
 
-              <div class="product-visual-mini" style="margin-block: 16px;">
-                <svg viewBox="0 0 360 110" role="img" aria-label="DeskLift Pro heavy aluminium desk stand with 4K 60Hz HDMI, 100W PD charging, 3x USB 3.0, and USB-C">
-                  <polygon points="56,82 88,20 112,20 84,82" fill="#94a3b8" />
-                  <polygon points="304,82 272,20 248,20 276,82" fill="#94a3b8" />
-                  <rect x="44" y="16" width="272" height="10" rx="4" fill="#cbd5e1" />
-                  <rect x="36" y="76" width="288" height="22" rx="6" fill="#e2e8f0" />
-                  <!-- Ports: HDMI 4K60, 100W PD, 3x USB 3.0, USB-C -->
-                  <rect x="54" y="83" width="24" height="8" rx="1.5" fill="#0f172a" />
-                  <rect x="90" y="84" width="16" height="6" rx="3" fill="#2dd4bf" />
-                  <rect x="120" y="82" width="18" height="10" rx="1.5" fill="#0071e3" />
-                  <rect x="148" y="82" width="18" height="10" rx="1.5" fill="#0071e3" />
-                  <rect x="176" y="82" width="18" height="10" rx="1.5" fill="#0071e3" />
-                  <rect x="206" y="84" width="16" height="6" rx="3" fill="#0f172a" />
-                </svg>
+              <!-- 6-Slide Image Gallery (Lstand1.jpg – Lstand6.jpg) -->
+              <div class="product-gallery" id="galleryPro" role="region" aria-label="DeskLift Pro product photos">
+                <div class="gallery-track"></div>
+                <span class="gallery-counter"></span>
+                <button type="button" class="gallery-arrow prev" aria-label="Previous photo">&#8249;</button>
+                <button type="button" class="gallery-arrow next" aria-label="Next photo">&#8250;</button>
+                <div class="gallery-dots" role="tablist" aria-label="Choose photo slide"></div>
               </div>
 
               <p class="product-desc" style="margin-bottom: 14px;">
-                Heavy-gauge CNC-styled aluminium desk stand engineered for permanent workstation setups. Drives a 4K@60Hz external display and delivers up to 100W USB-C Power Delivery.
+                Heavy-gauge aluminium desk stand engineered for permanent workstation setups. Drives a 4K@60Hz external display and delivers up to 100W USB-C Power Delivery.
               </p>
 
               <ul class="spec-pills">
@@ -1670,13 +1772,13 @@
   </footer>
 
   <!-- ========================================================================
-       JAVASCRIPT — CENTRAL CONFIG, CURRENCY CONVERSION & WHATSAPP ROUTING
+       JAVASCRIPT — CENTRAL CONFIG, PRODUCT GALLERIES & WHATSAPP ROUTING
        ======================================================================== -->
   <script>
     /**
      * ========================================================================
      * CENTRAL STORE CONFIGURATION
-     * Edit placeholder USD prices, warranty text, rates, and contact details here.
+     * Edit product images, placeholder USD prices, warranty text, and contacts here.
      * ========================================================================
      */
     const CONFIG = {
@@ -1688,6 +1790,21 @@
       instagramHandle: "tawakalhub",
 
       baseCurrency: "USD",
+
+      // Product image filenames (stored in the same GitHub folder as index.html)
+      productImages: {
+        deskLiftTravel: [
+          "al-standhub.jpg"
+        ],
+        deskLiftPro: [
+          "Lstand1.jpg",
+          "Lstand2.jpg",
+          "Lstand3.jpg",
+          "Lstand4.jpg",
+          "Lstand5.jpg",
+          "Lstand6.jpg"
+        ]
+      },
 
       // Placeholder base prices in USD (edit once supplier quotes are finalized)
       prices: {
@@ -1713,6 +1830,76 @@
         SAR: { symbol: "SAR ", rate: 3.75, decimals: 0, wholeDecimals: 0 }
       }
     };
+
+    /**
+     * Initialize an interactive swipeable product image slider.
+     */
+    function initProductGallery(containerId, images, altPrefix) {
+      const container = document.getElementById(containerId);
+      if (!container || !Array.isArray(images) || images.length === 0) return;
+
+      const track = container.querySelector(".gallery-track");
+      const counter = container.querySelector(".gallery-counter");
+      const dotsWrap = container.querySelector(".gallery-dots");
+      const prevBtn = container.querySelector(".gallery-arrow.prev");
+      const nextBtn = container.querySelector(".gallery-arrow.next");
+
+      let currentIndex = 0;
+
+      if (images.length === 1) {
+        container.classList.add("is-single");
+      }
+
+      // Build slides and dots
+      images.forEach((src, idx) => {
+        const slide = document.createElement("div");
+        slide.className = "gallery-slide";
+
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `${altPrefix} — view ${idx + 1} of ${images.length}`;
+        if (idx > 0) img.loading = "lazy";
+
+        slide.appendChild(img);
+        track.appendChild(slide);
+
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = idx === 0 ? "gallery-dot active" : "gallery-dot";
+        dot.setAttribute("aria-label", `Show slide ${idx + 1}`);
+        dot.addEventListener("click", () => goTo(idx));
+        dotsWrap.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsWrap.querySelectorAll(".gallery-dot"));
+
+      function goTo(index) {
+        const total = images.length;
+        currentIndex = ((index % total) + total) % total;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        if (counter) counter.textContent = `${currentIndex + 1} / ${total}`;
+        dots.forEach((d, i) => d.classList.toggle("active", i === currentIndex));
+      }
+
+      prevBtn?.addEventListener("click", () => goTo(currentIndex - 1));
+      nextBtn?.addEventListener("click", () => goTo(currentIndex + 1));
+
+      // Touch swipe support for mobile
+      let touchStartX = 0;
+      container.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+
+      container.addEventListener("touchend", (e) => {
+        if (images.length <= 1) return;
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(deltaX) > 40) {
+          goTo(deltaX < 0 ? currentIndex + 1 : currentIndex - 1);
+        }
+      }, { passive: true });
+
+      goTo(0);
+    }
 
     // Map product dropdown names to their CONFIG price and helper note
     function getHardwareProductMeta(productName) {
@@ -1768,7 +1955,6 @@
     }
 
     function updateAllPrices() {
-      // Sync lineup card prices from CONFIG
       const travelEl = document.getElementById("priceTravelDisplay");
       const proEl = document.getElementById("priceProDisplay");
       const cableEl = document.getElementById("priceCableDisplay");
@@ -1777,7 +1963,6 @@
       if (proEl) proEl.setAttribute("data-price-usd", CONFIG.prices.deskLiftPro);
       if (cableEl) cableEl.setAttribute("data-price-usd", CONFIG.prices.cableOrganiser);
 
-      // Sync active order card product price
       const orderSelect = document.getElementById("orderProduct");
       const selectedMeta = getHardwareProductMeta(orderSelect ? orderSelect.value : "Desk Setup Bundle");
       const orderPriceEl = document.getElementById("selectedProductPrice");
@@ -1788,7 +1973,6 @@
       if (orderBadgeEl) orderBadgeEl.textContent = selectedMeta.badge;
       if (orderNoteEl) orderNoteEl.textContent = selectedMeta.note;
 
-      // Format all elements carrying data-price-usd
       document.querySelectorAll("[data-price-usd]").forEach((el) => {
         const usd = parseFloat(el.getAttribute("data-price-usd"));
         if (!Number.isNaN(usd)) {
@@ -1796,7 +1980,6 @@
         }
       });
 
-      // Custom Sign size toggle labels & active display price
       const p60 = formatPrice(CONFIG.prices.sign60cm);
       const p80 = formatPrice(CONFIG.prices.sign80cm);
 
@@ -1818,6 +2001,10 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+      // Initialize product photo galleries
+      initProductGallery("galleryTravel", CONFIG.productImages.deskLiftTravel, "DeskLift Travel");
+      initProductGallery("galleryPro", CONFIG.productImages.deskLiftPro, "DeskLift Pro");
 
       updateAllPrices();
 
