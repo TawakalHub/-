@@ -146,7 +146,7 @@
     .nav-links {
       display: none;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       font-size: 14px;
       color: var(--text-muted);
     }
@@ -213,6 +213,11 @@
       background: var(--bg-alt);
     }
 
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 14px;
+    }
+
     .btn-whatsapp {
       background: var(--whatsapp);
       color: #ffffff;
@@ -228,7 +233,7 @@
       width: 100%;
     }
 
-    @media (min-width: 820px) {
+    @media (min-width: 860px) {
       .nav-links {
         display: flex;
       }
@@ -294,7 +299,7 @@
     .lead {
       font-size: clamp(1.05rem, 2vw, 1.25rem);
       color: var(--text-muted);
-      max-width: 620px;
+      max-width: 640px;
       margin-top: 0;
       margin-bottom: 28px;
     }
@@ -352,7 +357,138 @@
     }
 
     /* ==========================================================================
-       PRODUCT BUNDLE SECTION
+       DESKLIFT LINEUP & ACCESSORIES GRID
+       ========================================================================== */
+    .product-lineup-grid {
+      display: grid;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    @media (min-width: 820px) {
+      .product-lineup-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .product-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .product-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border-light);
+      white-space: nowrap;
+    }
+
+    .product-tag-pro {
+      background: #e6f4f1;
+      color: #0b6e65;
+      border-color: rgba(13, 148, 136, 0.25);
+    }
+
+    .product-visual-mini {
+      background: #0f1419;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1px solid #26313f;
+    }
+
+    .product-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    .spec-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .spec-pills li {
+      font-size: 12.5px;
+      font-weight: 500;
+      background: var(--bg-alt);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+    }
+
+    .product-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .product-price-small {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .accessory-strip {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    @media (min-width: 780px) {
+      .accessory-strip {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .accessory-info {
+      max-width: 560px;
+    }
+
+    .accessory-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       PRODUCT BUNDLE & ORDER SECTION
        ========================================================================== */
     .two-col {
       display: grid;
@@ -817,6 +953,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#products">Products</a>
         <a href="#bundle">Bundle</a>
         <a href="#custom-sign">Custom Sign</a>
         <a href="#wholesale">Wholesale</a>
@@ -851,10 +988,10 @@
           <span class="eyebrow">TawakalHub Studio &amp; Desk Gear</span>
           <h1>Clean desk hardware. Custom studio lighting.</h1>
           <p class="lead">
-            Precision aluminium desk essentials built for MacBook and mobile workflows, alongside made-to-order LED name and logo signs for workspaces, studios, and storefronts.
+            Precision aluminium laptop stands with integrated USB-C hubs built for MacBook workflows, alongside made-to-order LED name and logo signs for workspaces and storefronts.
           </p>
           <div class="hero-ctas">
-            <a href="#bundle" class="btn btn-primary">Explore Desk Setup Bundle</a>
+            <a href="#products" class="btn btn-primary">Explore Desk Hardware</a>
             <a href="#custom-sign" class="btn btn-secondary">Order Custom LED Sign</a>
           </div>
           <div class="hero-meta">
@@ -926,14 +1063,200 @@
     </section>
 
     <!-- ======================================================================
-         DESK SETUP BUNDLE SECTION
+         DESKLIFT LINEUP & ACCESSORIES SECTION
          ====================================================================== -->
-    <section id="bundle" class="section-alt">
+    <section id="products" class="section-alt">
       <div class="container">
-        <span class="eyebrow">01 • Core Hardware</span>
+        <span class="eyebrow">01 • Core Hardware Lineup</span>
+        <h2>Two stands. Built for where you work.</h2>
+        <p class="lead">
+          Choose between the lightweight foldable riser for bags and travel, or the heavy-duty desktop workstation stand with high-output power delivery. Compatible with MacBook.
+        </p>
+
+        <div class="product-lineup-grid">
+          <!-- Product 1: DeskLift Travel -->
+          <article class="product-card" aria-labelledby="travelHeading">
+            <div>
+              <div class="product-card-top">
+                <div>
+                  <h3 id="travelHeading" style="font-size: 1.4rem; margin-bottom: 4px;">DeskLift Travel</h3>
+                  <span style="font-size: 13px; color: var(--text-muted);">Slim Foldable Laptop Stand + Hub</span>
+                </div>
+                <span class="product-tag">For Travel</span>
+              </div>
+
+              <div class="product-visual-mini" style="margin-block: 16px;">
+                <svg viewBox="0 0 360 110" role="img" aria-label="DeskLift Travel slim foldable stand with USB-C, HDMI, USB, and SD/TF card slots">
+                  <polygon points="34,76 118,24 132,32 54,84" fill="#cbd5e1" />
+                  <polygon points="326,76 242,24 228,32 306,84" fill="#94a3b8" />
+                  <rect x="28" y="76" width="304" height="18" rx="5" fill="#e2e8f0" />
+                  <!-- Ports: HDMI, USB-A, USB-C, SD, TF -->
+                  <rect x="48" y="81" width="22" height="7" rx="1.5" fill="#0f172a" />
+                  <rect x="82" y="80" width="18" height="9" rx="1.5" fill="#0f172a" />
+                  <rect x="110" y="80" width="18" height="9" rx="1.5" fill="#0f172a" />
+                  <rect x="140" y="82" width="14" height="5" rx="2.5" fill="#2dd4bf" />
+                  <rect x="174" y="81" width="24" height="7" rx="1" fill="#0f172a" />
+                  <rect x="208" y="82" width="15" height="5" rx="1" fill="#0f172a" />
+                </svg>
+              </div>
+
+              <p class="product-desc" style="margin-bottom: 14px;">
+                Slim, lightweight foldable aluminium stand with an integrated USB-C hub and built-in memory card readers. Packs flat into a laptop sleeve for flights, cafés, and remote work.
+              </p>
+
+              <ul class="spec-pills">
+                <li>Slim Foldable Frame</li>
+                <li>HDMI Output</li>
+                <li>USB-A &amp; USB-C Ports</li>
+                <li>SD &amp; TF Card Slots</li>
+                <li>Compatible with MacBook</li>
+              </ul>
+            </div>
+
+            <div class="product-card-footer">
+              <div>
+                <span class="product-price-small" id="priceTravelDisplay" data-price-usd="59.99">US$59.99</span>
+                <span style="display: block; font-size: 12px; color: var(--text-muted);">Launch placeholder price</span>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm select-product-btn" data-product="DeskLift Travel">
+                Order DeskLift Travel
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 2: DeskLift Pro -->
+          <article class="product-card" aria-labelledby="proHeading">
+            <div>
+              <div class="product-card-top">
+                <div>
+                  <h3 id="proHeading" style="font-size: 1.4rem; margin-bottom: 4px;">DeskLift Pro</h3>
+                  <span style="font-size: 13px; color: var(--text-muted);">Heavy Aluminium Desk Stand + 100W Hub</span>
+                </div>
+                <span class="product-tag product-tag-pro">For Desk Setup</span>
+              </div>
+
+              <div class="product-visual-mini" style="margin-block: 16px;">
+                <svg viewBox="0 0 360 110" role="img" aria-label="DeskLift Pro heavy aluminium desk stand with 4K 60Hz HDMI, 100W PD charging, 3x USB 3.0, and USB-C">
+                  <polygon points="56,82 88,20 112,20 84,82" fill="#94a3b8" />
+                  <polygon points="304,82 272,20 248,20 276,82" fill="#94a3b8" />
+                  <rect x="44" y="16" width="272" height="10" rx="4" fill="#cbd5e1" />
+                  <rect x="36" y="76" width="288" height="22" rx="6" fill="#e2e8f0" />
+                  <!-- Ports: HDMI 4K60, 100W PD, 3x USB 3.0, USB-C -->
+                  <rect x="54" y="83" width="24" height="8" rx="1.5" fill="#0f172a" />
+                  <rect x="90" y="84" width="16" height="6" rx="3" fill="#2dd4bf" />
+                  <rect x="120" y="82" width="18" height="10" rx="1.5" fill="#0071e3" />
+                  <rect x="148" y="82" width="18" height="10" rx="1.5" fill="#0071e3" />
+                  <rect x="176" y="82" width="18" height="10" rx="1.5" fill="#0071e3" />
+                  <rect x="206" y="84" width="16" height="6" rx="3" fill="#0f172a" />
+                </svg>
+              </div>
+
+              <p class="product-desc" style="margin-bottom: 14px;">
+                Heavy-gauge CNC-styled aluminium desk stand engineered for permanent workstation setups. Drives a 4K@60Hz external display and delivers up to 100W USB-C Power Delivery.
+              </p>
+
+              <ul class="spec-pills">
+                <li>Heavy Aluminium Build</li>
+                <li>HDMI 4K@60Hz</li>
+                <li>100W PD Charging</li>
+                <li>3× USB 3.0 + USB-C</li>
+                <li>No SD/TF Slots</li>
+              </ul>
+            </div>
+
+            <div class="product-card-footer">
+              <div>
+                <span class="product-price-small" id="priceProDisplay" data-price-usd="89.99">US$89.99</span>
+                <span style="display: block; font-size: 12px; color: var(--text-muted);">Launch placeholder price</span>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm select-product-btn" data-product="DeskLift Pro">
+                Order DeskLift Pro
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Standalone Accessory: Cable Organiser -->
+        <div class="accessory-strip" aria-labelledby="cableOrgHeading">
+          <div class="accessory-info">
+            <span class="eyebrow" style="margin-bottom: 4px;">Desk Accessory</span>
+            <h3 id="cableOrgHeading" style="margin-bottom: 4px;">Cable Organiser</h3>
+            <p style="margin: 0; color: var(--text-muted); font-size: 14.5px;">
+              Weighted multi-slot desk cable holder that keeps USB-C charging, HDMI, and display cables neatly anchored on your desk edge without adhesive residue.
+            </p>
+          </div>
+          <div class="accessory-actions">
+            <div>
+              <span class="product-price-small" id="priceCableDisplay" data-price-usd="14.99">US$14.99</span>
+              <span style="display: block; font-size: 12px; color: var(--text-muted);">Standalone add-on</span>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm select-product-btn" data-product="Cable Organiser">
+              Order Cable Organiser
+            </button>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Comparison Table -->
+        <h3>DeskLift Model Comparison</h3>
+        <div class="specs-wrap" style="margin-bottom: 0;">
+          <table class="specs-table">
+            <thead>
+              <tr>
+                <th scope="col">Specification</th>
+                <th scope="col" style="background: #fafafa; color: var(--text);">DeskLift Travel</th>
+                <th scope="col" style="background: #fafafa; color: var(--text);">DeskLift Pro</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Primary Use</th>
+                <td>Travel, mobile workstations &amp; bags</td>
+                <td>Permanent home &amp; studio desk setups</td>
+              </tr>
+              <tr>
+                <th scope="row">Chassis</th>
+                <td>Slim foldable aluminium frame</td>
+                <td>Heavy-duty solid aluminium desk stand</td>
+              </tr>
+              <tr>
+                <th scope="row">Video Output</th>
+                <td>HDMI output</td>
+                <td>HDMI 4K@60Hz</td>
+              </tr>
+              <tr>
+                <th scope="row">Power Delivery</th>
+                <td>Pass-through USB-C charging</td>
+                <td>100W USB-C PD pass-through charging</td>
+              </tr>
+              <tr>
+                <th scope="row">Data Ports</th>
+                <td>USB-A &amp; USB-C ports</td>
+                <td>3× USB 3.0 + USB-C data port</td>
+              </tr>
+              <tr>
+                <th scope="row">Card Readers</th>
+                <td>Built-in SD &amp; TF slots</td>
+                <td>None (streamlined I/O layout)</td>
+              </tr>
+              <tr>
+                <th scope="row">Compatibility</th>
+                <td colspan="2">Compatible with MacBook and USB-C laptops supporting DisplayPort Alt Mode</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         DESK SETUP BUNDLE & ORDER ENQUIRY SECTION
+         ====================================================================== -->
+    <section id="bundle">
+      <div class="container">
+        <span class="eyebrow">02 • Complete Kit &amp; Checkout</span>
         <h2>Desk Setup Bundle</h2>
         <p class="lead">
-          Three everyday desk tools engineered to clear cable clutter, raise your screen to eye level, and expand your laptop ports from a single USB-C connection. Compatible with MacBook.
+          Pair our foldable aluminium stand with integrated USB-C hub, MagSafe-compatible phone stand, and cable organiser in one box. Compatible with MacBook.
         </p>
 
         <div class="two-col">
@@ -957,36 +1280,8 @@
               </div>
             </div>
 
-            <h3>Technical Specifications</h3>
-            <div class="specs-wrap">
-              <table class="specs-table">
-                <tbody>
-                  <tr>
-                    <th scope="row">Compatibility</th>
-                    <td>Compatible with MacBook and USB-C laptops with DisplayPort Alt Mode</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Built-in Hub Ports</th>
-                    <td>HDMI output, USB-A ports, USB-C data &amp; pass-through charging, SD &amp; TF card slots</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Stand Material</th>
-                    <td>Anodised aluminium alloy with non-slip silicone contact pads</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Phone Mount</th>
-                    <td>MagSafe-compatible magnetic ring with adjustable tilt hinge</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Portability</th>
-                    <td>Collapsible foldable frame with detachable host USB-C cable</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
             <div class="card">
-              <h3>What’s in the Box</h3>
+              <h3>What’s in the Bundle Box</h3>
               <ul class="box-list">
                 <li>1× Foldable Aluminium Laptop Stand with Integrated USB-C Hub</li>
                 <li>1× Braided USB-C Host Connection Cable</li>
@@ -996,16 +1291,27 @@
             </div>
           </div>
 
-          <!-- Bundle Order Card -->
-          <aside class="purchase-card" aria-labelledby="bundleOrderHeading">
+          <!-- Unified Hardware Order Card -->
+          <aside class="purchase-card" id="orderCard" aria-labelledby="bundleOrderHeading">
             <div class="price-row">
-              <span class="price-tag" data-price-usd="79.99">US$79.99</span>
-              <span class="price-badge">Launch Price</span>
+              <span class="price-tag" id="selectedProductPrice" data-price-usd="79.99">US$79.99</span>
+              <span class="price-badge" id="selectedProductBadge">Bundle Price</span>
             </div>
-            <p class="price-note">Complete 3-piece bundle. Shipping calculated by destination country.</p>
+            <p class="price-note" id="selectedProductNote">Complete 3-piece bundle. Shipping calculated by destination country.</p>
 
             <h3 id="bundleOrderHeading">Order Enquiry</h3>
             <form id="bundleOrderForm" class="form-grid">
+              <div class="form-group">
+                <label for="orderProduct">Select Product</label>
+                <select id="orderProduct" name="product" class="form-control">
+                  <option value="Desk Setup Bundle">Desk Setup Bundle</option>
+                  <option value="DeskLift Travel">DeskLift Travel (Slim Foldable Stand + Hub)</option>
+                  <option value="DeskLift Pro">DeskLift Pro (Heavy Stand + 100W Hub)</option>
+                  <option value="Cable Organiser">Cable Organiser</option>
+                  <option value="Desk Setup Bundle + Custom LED Sign">Desk Setup Bundle + Custom LED Sign</option>
+                </select>
+              </div>
+
               <div class="form-group">
                 <label for="orderName">Full Name</label>
                 <input type="text" id="orderName" name="name" class="form-control" placeholder="e.g. Tariq Al-Mansoor" required />
@@ -1014,14 +1320,6 @@
               <div class="form-group">
                 <label for="orderCountry">Destination Country</label>
                 <input type="text" id="orderCountry" name="country" class="form-control" placeholder="e.g. Hong Kong, UK, UAE" required />
-              </div>
-
-              <div class="form-group">
-                <label for="orderProduct">Product</label>
-                <select id="orderProduct" name="product" class="form-control">
-                  <option value="Desk Setup Bundle">Desk Setup Bundle</option>
-                  <option value="Desk Setup Bundle + Custom LED Sign">Desk Setup Bundle + Custom LED Sign</option>
-                </select>
               </div>
 
               <div class="form-group">
@@ -1049,7 +1347,7 @@
          ====================================================================== -->
     <section id="custom-sign" class="section-dark">
       <div class="container">
-        <span class="eyebrow">02 • Made to Order</span>
+        <span class="eyebrow">03 • Made to Order</span>
         <h2>Custom LED Name &amp; Logo Sign</h2>
         <p class="lead">
           Precision-cut LED signage built from your exact name, handle, or brand mark. Includes an inline brightness dimmer and wall-mounting hardware.
@@ -1176,7 +1474,7 @@
          ====================================================================== -->
     <section id="wholesale">
       <div class="container">
-        <span class="eyebrow">03 • Retail &amp; Studio Partners</span>
+        <span class="eyebrow">04 • Retail &amp; Studio Partners</span>
         <h2>Wholesale without heavy inventory lock-up.</h2>
         <p class="lead">
           Built for independent electronics shops, desk-setup retailers, and creative studios that want reliable stock without bloated minimum order commitments.
@@ -1186,7 +1484,7 @@
           <div class="pillars-grid">
             <div class="card">
               <h3>No-MOQ First Trial</h3>
-              <p>Test the Desk Setup Bundle in your store or showroom with a low initial sample order before scaling up.</p>
+              <p>Test DeskLift Travel, DeskLift Pro, or the Desk Setup Bundle in your store with a low initial sample order before scaling up.</p>
             </div>
             <div class="card">
               <h3>5-Piece Reorders</h3>
@@ -1220,9 +1518,10 @@
               <div class="form-group">
                 <label for="wsProduct">Interest</label>
                 <select id="wsProduct" name="wsProduct" class="form-control">
+                  <option value="DeskLift Travel & Pro (Wholesale)">DeskLift Travel &amp; Pro (Wholesale)</option>
                   <option value="Desk Setup Bundle (Wholesale)">Desk Setup Bundle (Wholesale)</option>
                   <option value="Custom LED Signs (Trade / Reseller)">Custom LED Signs (Trade / Reseller)</option>
-                  <option value="Both Product Lines">Both Product Lines</option>
+                  <option value="All Product Lines">All Product Lines</option>
                 </select>
               </div>
 
@@ -1250,7 +1549,7 @@
          ====================================================================== -->
     <section id="trust" class="section-alt">
       <div class="container">
-        <span class="eyebrow">04 • Ordering Confidence</span>
+        <span class="eyebrow">05 • Ordering Confidence</span>
         <h2>Straightforward fulfillment.</h2>
         <p class="lead">Clear expectations from checkout to delivery.</p>
 
@@ -1265,7 +1564,7 @@
           </div>
           <div class="card">
             <h3>Tracked Delivery</h3>
-            <p>In-stock bundles ship within 1–2 business days; custom LED signs ship in 7–10 business days after proof approval.</p>
+            <p>In-stock desk hardware ships within 1–2 business days; custom LED signs ship in 7–10 business days after proof approval.</p>
           </div>
           <div class="card">
             <h3>Faulty Item Replacement</h3>
@@ -1280,21 +1579,21 @@
          ====================================================================== -->
     <section id="faq">
       <div class="container">
-        <span class="eyebrow">05 • Questions</span>
+        <span class="eyebrow">06 • Questions</span>
         <h2>Frequently asked questions.</h2>
 
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary>Which laptops and phones work with the Desk Setup Bundle?</summary>
+            <summary>What is the difference between DeskLift Travel and DeskLift Pro?</summary>
             <p>
-              The foldable stand and integrated hub are compatible with MacBook models and other laptops that support video and power over USB-C. The magnetic phone stand works with MagSafe-compatible iPhone models and magnetic phone cases.
+              DeskLift Travel is a slim, foldable stand made for portability and includes HDMI, USB-A, USB-C, and built-in SD/TF card slots. DeskLift Pro is a heavier solid-aluminium stand made for permanent desk setups, upgrading the hub to 4K@60Hz HDMI, 100W USB-C Power Delivery, and 3× USB 3.0 ports (without SD/TF slots). Both are compatible with MacBook models.
             </p>
           </details>
 
           <details class="faq-item">
             <summary>How long does delivery take?</summary>
             <p>
-              Desk Setup Bundles dispatch within 1–2 business days of payment confirmation. Express international courier delivery typically takes 3–7 business days depending on your destination country. Custom LED signs require 7–10 business days of production after you approve your artwork proof, followed by tracked courier shipping.
+              In-stock desk hardware dispatches within 1–2 business days of payment confirmation. Express international courier delivery typically takes 3–7 business days depending on your destination country. Custom LED signs require 7–10 business days of production after you approve your artwork proof, followed by tracked courier shipping.
             </p>
           </details>
 
@@ -1315,7 +1614,7 @@
           <details class="faq-item">
             <summary>What warranty is included?</summary>
             <p id="warrantyAnswer">
-              Both the Desk Setup Bundle hub electronics and Custom LED Sign power/dimmer components are covered against manufacturing defects. Exact warranty coverage terms are confirmed on your order invoice prior to payment.
+              Both our DeskLift hub electronics and Custom LED Sign power/dimmer components are covered against manufacturing defects. Exact warranty coverage terms are confirmed on your order invoice prior to payment.
             </p>
           </details>
         </div>
@@ -1346,6 +1645,7 @@
 
         <div>
           <div class="footer-links">
+            <a href="#products">DeskLift Lineup</a>
             <a href="#bundle">Desk Setup Bundle</a>
             <a href="#custom-sign">Custom LED Sign</a>
             <a href="#wholesale">Wholesale</a>
@@ -1376,7 +1676,7 @@
     /**
      * ========================================================================
      * CENTRAL STORE CONFIGURATION
-     * Edit prices, warranty text, exchange rates, and contact details here.
+     * Edit placeholder USD prices, warranty text, rates, and contact details here.
      * ========================================================================
      */
     const CONFIG = {
@@ -1389,9 +1689,12 @@
 
       baseCurrency: "USD",
 
-      // Base prices in USD (change these numbers once supplier quotes are finalized)
+      // Placeholder base prices in USD (edit once supplier quotes are finalized)
       prices: {
         bundle: 79.99,
+        deskLiftTravel: 59.99,
+        deskLiftPro: 89.99,
+        cableOrganiser: 14.99,
         sign60cm: 149,
         sign80cm: 189
       },
@@ -1411,6 +1714,43 @@
       }
     };
 
+    // Map product dropdown names to their CONFIG price and helper note
+    function getHardwareProductMeta(productName) {
+      switch (productName) {
+        case "DeskLift Travel":
+          return {
+            usd: CONFIG.prices.deskLiftTravel,
+            badge: "Travel Stand",
+            note: "Slim foldable stand with USB-C hub, HDMI, USB & SD/TF slots."
+          };
+        case "DeskLift Pro":
+          return {
+            usd: CONFIG.prices.deskLiftPro,
+            badge: "Pro Stand",
+            note: "Heavy aluminium stand with 4K@60Hz HDMI, 100W PD & 3× USB 3.0."
+          };
+        case "Cable Organiser":
+          return {
+            usd: CONFIG.prices.cableOrganiser,
+            badge: "Accessory",
+            note: "Weighted multi-slot desk cable organiser."
+          };
+        case "Desk Setup Bundle + Custom LED Sign":
+          return {
+            usd: CONFIG.prices.bundle + CONFIG.prices.sign60cm,
+            badge: "Combo (60cm Sign)",
+            note: "Includes Desk Setup Bundle + 60cm Custom LED Sign (from price)."
+          };
+        case "Desk Setup Bundle":
+        default:
+          return {
+            usd: CONFIG.prices.bundle,
+            badge: "Bundle Price",
+            note: "Complete 3-piece bundle. Shipping calculated by destination country."
+          };
+      }
+    }
+
     let activeCurrency = CONFIG.baseCurrency;
 
     function formatPrice(usdAmount, currencyCode = activeCurrency) {
@@ -1428,6 +1768,27 @@
     }
 
     function updateAllPrices() {
+      // Sync lineup card prices from CONFIG
+      const travelEl = document.getElementById("priceTravelDisplay");
+      const proEl = document.getElementById("priceProDisplay");
+      const cableEl = document.getElementById("priceCableDisplay");
+
+      if (travelEl) travelEl.setAttribute("data-price-usd", CONFIG.prices.deskLiftTravel);
+      if (proEl) proEl.setAttribute("data-price-usd", CONFIG.prices.deskLiftPro);
+      if (cableEl) cableEl.setAttribute("data-price-usd", CONFIG.prices.cableOrganiser);
+
+      // Sync active order card product price
+      const orderSelect = document.getElementById("orderProduct");
+      const selectedMeta = getHardwareProductMeta(orderSelect ? orderSelect.value : "Desk Setup Bundle");
+      const orderPriceEl = document.getElementById("selectedProductPrice");
+      const orderBadgeEl = document.getElementById("selectedProductBadge");
+      const orderNoteEl = document.getElementById("selectedProductNote");
+
+      if (orderPriceEl) orderPriceEl.setAttribute("data-price-usd", selectedMeta.usd);
+      if (orderBadgeEl) orderBadgeEl.textContent = selectedMeta.badge;
+      if (orderNoteEl) orderNoteEl.textContent = selectedMeta.note;
+
+      // Format all elements carrying data-price-usd
       document.querySelectorAll("[data-price-usd]").forEach((el) => {
         const usd = parseFloat(el.getAttribute("data-price-usd"));
         if (!Number.isNaN(usd)) {
@@ -1435,6 +1796,7 @@
         }
       });
 
+      // Custom Sign size toggle labels & active display price
       const p60 = formatPrice(CONFIG.prices.sign60cm);
       const p80 = formatPrice(CONFIG.prices.sign80cm);
 
@@ -1457,17 +1819,12 @@
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("currentYear").textContent = new Date().getFullYear();
 
-      // Sync initial prices from CONFIG
-      const bundlePriceEl = document.querySelector("#bundle .price-tag");
-      if (bundlePriceEl) {
-        bundlePriceEl.setAttribute("data-price-usd", CONFIG.prices.bundle);
-      }
       updateAllPrices();
 
       // Sync warranty FAQ text from CONFIG.warrantyDuration
       const warrantyEl = document.getElementById("warrantyAnswer");
       if (warrantyEl && CONFIG.warrantyDuration.trim()) {
-        warrantyEl.textContent = `Both the Desk Setup Bundle hub electronics and Custom LED Sign power/dimmer components are covered by a ${CONFIG.warrantyDuration.trim()} hardware warranty against manufacturing defects.`;
+        warrantyEl.textContent = `Both our DeskLift hub electronics and Custom LED Sign power/dimmer components are covered by a ${CONFIG.warrantyDuration.trim()} hardware warranty against manufacturing defects.`;
       }
 
       // Currency selector listener
@@ -1475,6 +1832,28 @@
       currencySelector.addEventListener("change", (e) => {
         activeCurrency = e.target.value;
         updateAllPrices();
+      });
+
+      // Product dropdown change updates order card price
+      const orderProductSelect = document.getElementById("orderProduct");
+      orderProductSelect.addEventListener("change", updateAllPrices);
+
+      // Quick "Order [Product]" buttons preselect the item and scroll to order form
+      document.querySelectorAll(".select-product-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const chosen = btn.getAttribute("data-product");
+          if (chosen && orderProductSelect) {
+            orderProductSelect.value = chosen;
+            updateAllPrices();
+          }
+          const orderCard = document.getElementById("orderCard");
+          if (orderCard) {
+            orderCard.scrollIntoView({ behavior: "smooth", block: "center" });
+            setTimeout(() => {
+              document.getElementById("orderName")?.focus();
+            }, 350);
+          }
+        });
       });
 
       // Header & Footer quick WhatsApp links
@@ -1509,7 +1888,7 @@
         radio.addEventListener("change", updateAllPrices);
       });
 
-      // 1. Bundle Order Form -> WhatsApp
+      // 1. Hardware Order Form -> WhatsApp
       document.getElementById("bundleOrderForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const name = document.getElementById("orderName").value.trim();
@@ -1517,7 +1896,8 @@
         const product = document.getElementById("orderProduct").value;
         const qty = parseInt(document.getElementById("orderQty").value, 10) || 1;
         const notes = document.getElementById("orderMessage").value.trim();
-        const unitFormatted = formatPrice(CONFIG.prices.bundle);
+        const meta = getHardwareProductMeta(product);
+        const unitFormatted = formatPrice(meta.usd);
 
         const lines = [
           `Hello ${CONFIG.brandName}, I would like to place an order enquiry:`,
