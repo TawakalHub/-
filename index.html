@@ -361,7 +361,6 @@
        ========================================================================== */
     .product-gallery {
       position: relative;
-      margin-block: 16px;
       border-radius: var(--radius-md);
       overflow: hidden;
       background: #f8f9fa;
@@ -479,30 +478,26 @@
     }
 
     /* ==========================================================================
-       DESKLIFT LINEUP & ACCESSORIES GRID
+       FEATURED DESKLIFT PRO & CABLE ORGANISER CARDS
        ========================================================================== */
-    .product-lineup-grid {
-      display: grid;
-      gap: 24px;
-      margin-bottom: 48px;
-    }
-
-    @media (min-width: 820px) {
-      .product-lineup-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .product-card {
+    .featured-product-card {
       background: var(--surface);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
-      padding: 26px;
+      padding: 28px;
       box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
+      display: grid;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 860px) {
+      .featured-product-card {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 40px;
+        padding: 32px;
+      }
     }
 
     .product-card-top {
@@ -510,6 +505,7 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
+      margin-bottom: 12px;
     }
 
     .product-tag {
@@ -519,31 +515,31 @@
       letter-spacing: 0.06em;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--bg-alt);
-      color: var(--text-muted);
-      border: 1px solid var(--border-light);
+      background: #e6f4f1;
+      color: #0b6e65;
+      border: 1px solid rgba(13, 148, 136, 0.25);
       white-space: nowrap;
     }
 
-    .product-tag-pro {
-      background: #e6f4f1;
-      color: #0b6e65;
-      border-color: rgba(13, 148, 136, 0.25);
+    .product-tag-neutral {
+      background: var(--bg-alt);
+      color: var(--text-muted);
+      border-color: var(--border-light);
     }
 
     .product-desc {
-      margin: 0;
+      margin: 0 0 18px;
       color: var(--text-muted);
-      font-size: 14.5px;
+      font-size: 15px;
     }
 
     .spec-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
       list-style: none;
       padding: 0;
-      margin: 0;
+      margin: 0 0 22px;
     }
 
     .spec-pills li {
@@ -551,7 +547,7 @@
       font-weight: 500;
       background: var(--bg-alt);
       color: var(--text);
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 6px;
       border: 1px solid var(--border-light);
     }
@@ -560,46 +556,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-top: 16px;
+      gap: 14px;
+      padding-top: 18px;
       border-top: 1px solid var(--border-light);
+      flex-wrap: wrap;
     }
 
     .product-price-small {
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-    }
-
-    .accessory-strip {
-      background: var(--surface);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 24px 26px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      margin-bottom: 48px;
-    }
-
-    @media (min-width: 780px) {
-      .accessory-strip {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-      }
-    }
-
-    .accessory-info {
-      max-width: 560px;
-    }
-
-    .accessory-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
     }
 
     /* ==========================================================================
@@ -1103,10 +1069,10 @@
           <span class="eyebrow">TawakalHub Studio &amp; Desk Gear</span>
           <h1>Clean desk hardware. Custom studio lighting.</h1>
           <p class="lead">
-            Precision aluminium laptop stands with integrated USB-C hubs built for MacBook workflows, alongside made-to-order LED name and logo signs for workspaces and storefronts.
+            Precision aluminium laptop stand with integrated 100W USB-C hub built for MacBook workflows, alongside made-to-order LED name and logo signs for workspaces and storefronts.
           </p>
           <div class="hero-ctas">
-            <a href="#products" class="btn btn-primary">Explore Desk Hardware</a>
+            <a href="#products" class="btn btn-primary">Explore DeskLift Pro</a>
             <a href="#custom-sign" class="btn btn-secondary">Order Custom LED Sign</a>
           </div>
           <div class="hero-meta">
@@ -1117,7 +1083,7 @@
         </div>
 
         <div class="hero-visual">
-          <svg viewBox="0 0 520 360" role="img" aria-label="Minimalist illustration of the TawakalHub foldable aluminium laptop stand with integrated USB-C ports, magnetic phone stand, and cable organiser">
+          <svg viewBox="0 0 520 360" role="img" aria-label="Minimalist illustration of the TawakalHub aluminium laptop stand with integrated USB-C ports, magnetic phone stand, and cable organiser">
             <defs>
               <linearGradient id="aluGrad" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#e5e7eb" />
@@ -1129,10 +1095,8 @@
               </linearGradient>
             </defs>
 
-            <!-- Desk surface line -->
             <line x1="24" y1="316" x2="496" y2="316" stroke="#334155" stroke-width="2" />
 
-            <!-- Laptop screen & deck on stand -->
             <g transform="translate(56, 56)">
               <rect x="24" y="0" width="232" height="148" rx="10" fill="#0b0f14" stroke="#475569" stroke-width="2" />
               <rect x="33" y="9" width="214" height="130" rx="4" fill="url(#screenGrad)" />
@@ -1143,21 +1107,18 @@
               <polygon points="16,152 264,152 284,174 0,174" fill="url(#aluGrad)" />
             </g>
 
-            <!-- Foldable Aluminium Stand with Built-in Hub -->
             <g transform="translate(76, 226)">
               <polygon points="18,4 38,4 64,66 44,66" fill="#94a3b8" />
               <polygon points="212,4 232,4 206,66 186,66" fill="#94a3b8" />
               <rect x="10" y="64" width="230" height="24" rx="6" fill="url(#aluGrad)" />
-              <rect x="28" y="72" width="24" height="8" rx="2" fill="#0f172a" />
-              <rect x="62" y="71" width="20" height="10" rx="2" fill="#0f172a" />
-              <rect x="92" y="71" width="20" height="10" rx="2" fill="#0f172a" />
-              <rect x="122" y="73" width="14" height="6" rx="3" fill="#2dd4bf" />
-              <rect x="146" y="73" width="14" height="6" rx="3" fill="#0f172a" />
-              <rect x="172" y="72" width="22" height="8" rx="1.5" fill="#0f172a" />
-              <rect x="202" y="73" width="14" height="6" rx="1.5" fill="#0f172a" />
+              <rect x="28" y="72" width="24" height="8" rx="2" fill="#0f1419" />
+              <rect x="62" y="71" width="20" height="10" rx="2" fill="#0071e3" />
+              <rect x="92" y="71" width="20" height="10" rx="2" fill="#0071e3" />
+              <rect x="122" y="71" width="20" height="10" rx="2" fill="#0071e3" />
+              <rect x="154" y="73" width="16" height="6" rx="3" fill="#2dd4bf" />
+              <rect x="182" y="73" width="16" height="6" rx="3" fill="#0f1419" />
             </g>
 
-            <!-- Magnetic Phone Stand -->
             <g transform="translate(362, 168)">
               <rect x="24" y="138" width="68" height="8" rx="4" fill="url(#aluGrad)" />
               <polygon points="52,78 64,78 62,138 54,138" fill="#94a3b8" />
@@ -1166,7 +1127,6 @@
               <circle cx="58" cy="69" r="18" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="4 3" />
             </g>
 
-            <!-- Cable Organiser Clip -->
             <g transform="translate(464, 294)">
               <rect x="0" y="0" width="28" height="20" rx="5" fill="#334155" />
               <circle cx="9" cy="10" r="3" fill="#2dd4bf" />
@@ -1178,93 +1138,48 @@
     </section>
 
     <!-- ======================================================================
-         DESKLIFT LINEUP & ACCESSORIES SECTION
+         DESKLIFT PRO & CABLE ORGANISER SECTION
          ====================================================================== -->
     <section id="products" class="section-alt">
       <div class="container">
-        <span class="eyebrow">01 • Core Hardware Lineup</span>
-        <h2>Two stands. Built for where you work.</h2>
+        <span class="eyebrow">01 • Core Hardware</span>
+        <h2>Built for your permanent desk setup.</h2>
         <p class="lead">
-          Choose between the lightweight foldable riser for bags and travel, or the heavy-duty desktop workstation stand with high-output power delivery. Compatible with MacBook.
+          Heavy-gauge aluminium workstation riser with integrated 4K@60Hz HDMI, 100W PD charging, and high-speed USB ports, paired with our weighted desk cable organiser. Compatible with MacBook.
         </p>
 
-        <div class="product-lineup-grid">
-          <!-- Product 1: DeskLift Travel -->
-          <article class="product-card" aria-labelledby="travelHeading">
-            <div>
-              <div class="product-card-top">
-                <div>
-                  <h3 id="travelHeading" style="font-size: 1.4rem; margin-bottom: 4px;">DeskLift Travel</h3>
-                  <span style="font-size: 13px; color: var(--text-muted);">Slim Foldable Laptop Stand + Hub</span>
-                </div>
-                <span class="product-tag">For Travel</span>
-              </div>
+        <!-- Featured Product: DeskLift Pro -->
+        <article class="featured-product-card" aria-labelledby="proHeading">
+          <!-- 6-Slide Image Gallery (Lstand1.jpg – Lstand6.jpg) -->
+          <div class="product-gallery" id="galleryPro" role="region" aria-label="DeskLift Pro product photos">
+            <div class="gallery-track"></div>
+            <span class="gallery-counter"></span>
+            <button type="button" class="gallery-arrow prev" aria-label="Previous DeskLift Pro photo">&#8249;</button>
+            <button type="button" class="gallery-arrow next" aria-label="Next DeskLift Pro photo">&#8250;</button>
+            <div class="gallery-dots" role="tablist" aria-label="Choose DeskLift Pro photo slide"></div>
+          </div>
 
-              <!-- Image Gallery (al-standhub.jpg — ready for more slides anytime) -->
-              <div class="product-gallery" id="galleryTravel" role="region" aria-label="DeskLift Travel product photos">
-                <div class="gallery-track"></div>
-                <span class="gallery-counter"></span>
-                <button type="button" class="gallery-arrow prev" aria-label="Previous photo">&#8249;</button>
-                <button type="button" class="gallery-arrow next" aria-label="Next photo">&#8250;</button>
-                <div class="gallery-dots" role="tablist" aria-label="Choose photo slide"></div>
-              </div>
-
-              <p class="product-desc" style="margin-bottom: 14px;">
-                Slim, lightweight foldable aluminium stand with an integrated USB-C hub and built-in memory card readers. Packs flat into a laptop sleeve for flights, cafés, and remote work.
-              </p>
-
-              <ul class="spec-pills">
-                <li>Slim Foldable Frame</li>
-                <li>HDMI Output</li>
-                <li>USB-A &amp; USB-C Ports</li>
-                <li>SD &amp; TF Card Slots</li>
-                <li>Compatible with MacBook</li>
-              </ul>
-            </div>
-
-            <div class="product-card-footer">
+          <div>
+            <div class="product-card-top">
               <div>
-                <span class="product-price-small" id="priceTravelDisplay" data-price-usd="59.99">US$59.99</span>
-                <span style="display: block; font-size: 12px; color: var(--text-muted);">Launch placeholder price</span>
+                <h3 id="proHeading" style="font-size: 1.6rem; margin-bottom: 4px;">DeskLift Pro</h3>
+                <span style="font-size: 13.5px; color: var(--text-muted);">Heavy Aluminium Desk Stand + 100W Hub</span>
               </div>
-              <button type="button" class="btn btn-primary btn-sm select-product-btn" data-product="DeskLift Travel">
-                Order DeskLift Travel
-              </button>
+              <span class="product-tag">For Desk Setup</span>
             </div>
-          </article>
 
-          <!-- Product 2: DeskLift Pro -->
-          <article class="product-card" aria-labelledby="proHeading">
-            <div>
-              <div class="product-card-top">
-                <div>
-                  <h3 id="proHeading" style="font-size: 1.4rem; margin-bottom: 4px;">DeskLift Pro</h3>
-                  <span style="font-size: 13px; color: var(--text-muted);">Heavy Aluminium Desk Stand + 100W Hub</span>
-                </div>
-                <span class="product-tag product-tag-pro">For Desk Setup</span>
-              </div>
+            <p class="product-desc">
+              Heavy-gauge aluminium desk stand engineered for permanent workstation setups. Drives a 4K@60Hz external display and delivers up to 100W USB-C Power Delivery from one clean cable connection.
+            </p>
 
-              <!-- 6-Slide Image Gallery (Lstand1.jpg – Lstand6.jpg) -->
-              <div class="product-gallery" id="galleryPro" role="region" aria-label="DeskLift Pro product photos">
-                <div class="gallery-track"></div>
-                <span class="gallery-counter"></span>
-                <button type="button" class="gallery-arrow prev" aria-label="Previous photo">&#8249;</button>
-                <button type="button" class="gallery-arrow next" aria-label="Next photo">&#8250;</button>
-                <div class="gallery-dots" role="tablist" aria-label="Choose photo slide"></div>
-              </div>
-
-              <p class="product-desc" style="margin-bottom: 14px;">
-                Heavy-gauge aluminium desk stand engineered for permanent workstation setups. Drives a 4K@60Hz external display and delivers up to 100W USB-C Power Delivery.
-              </p>
-
-              <ul class="spec-pills">
-                <li>Heavy Aluminium Build</li>
-                <li>HDMI 4K@60Hz</li>
-                <li>100W PD Charging</li>
-                <li>3× USB 3.0 + USB-C</li>
-                <li>No SD/TF Slots</li>
-              </ul>
-            </div>
+            <ul class="spec-pills">
+              <li>Heavy Aluminium Build</li>
+              <li>HDMI 4K@60Hz</li>
+              <li>100W PD Charging</li>
+              <li>3× USB 3.0 + USB-C</li>
+              <li>No SD/TF Slots</li>
+              <li>Compatible with MacBook</li>
+            </ul>
 
             <div class="product-card-footer">
               <div>
@@ -1275,74 +1190,84 @@
                 Order DeskLift Pro
               </button>
             </div>
-          </article>
-        </div>
-
-        <!-- Standalone Accessory: Cable Organiser -->
-        <div class="accessory-strip" aria-labelledby="cableOrgHeading">
-          <div class="accessory-info">
-            <span class="eyebrow" style="margin-bottom: 4px;">Desk Accessory</span>
-            <h3 id="cableOrgHeading" style="margin-bottom: 4px;">Cable Organiser</h3>
-            <p style="margin: 0; color: var(--text-muted); font-size: 14.5px;">
-              Weighted multi-slot desk cable holder that keeps USB-C charging, HDMI, and display cables neatly anchored on your desk edge without adhesive residue.
-            </p>
           </div>
-          <div class="accessory-actions">
-            <div>
-              <span class="product-price-small" id="priceCableDisplay" data-price-usd="14.99">US$14.99</span>
-              <span style="display: block; font-size: 12px; color: var(--text-muted);">Standalone add-on</span>
+        </article>
+
+        <!-- Featured Accessory: Cable Organiser (6-Slide Gallery) -->
+        <article class="featured-product-card" aria-labelledby="cableOrgHeading">
+          <!-- 6-Slide Image Gallery (Cable.jpg, Cable (2).jpg – Cable (6).jpg) -->
+          <div class="product-gallery" id="galleryCable" role="region" aria-label="Cable Organiser product photos">
+            <div class="gallery-track"></div>
+            <span class="gallery-counter"></span>
+            <button type="button" class="gallery-arrow prev" aria-label="Previous Cable Organiser photo">&#8249;</button>
+            <button type="button" class="gallery-arrow next" aria-label="Next Cable Organiser photo">&#8250;</button>
+            <div class="gallery-dots" role="tablist" aria-label="Choose Cable Organiser photo slide"></div>
+          </div>
+
+          <div>
+            <div class="product-card-top">
+              <div>
+                <h3 id="cableOrgHeading" style="font-size: 1.45rem; margin-bottom: 4px;">Cable Organiser</h3>
+                <span style="font-size: 13.5px; color: var(--text-muted);">Weighted Multi-Slot Desk Cable Holder</span>
+              </div>
+              <span class="product-tag product-tag-neutral">Desk Accessory</span>
             </div>
-            <button type="button" class="btn btn-secondary btn-sm select-product-btn" data-product="Cable Organiser">
-              Order Cable Organiser
-            </button>
-          </div>
-        </div>
 
-        <!-- Side-by-Side Comparison Table -->
-        <h3>DeskLift Model Comparison</h3>
+            <p class="product-desc">
+              Keep USB-C charging, HDMI, and display cables neatly anchored on your desk edge instead of slipping behind your workspace. Clean, compact, and built for everyday desk setups.
+            </p>
+
+            <ul class="spec-pills">
+              <li>Multi-Slot Hold</li>
+              <li>Clean Desk Routing</li>
+              <li>No Cable Slip</li>
+              <li>Standalone Add-On</li>
+            </ul>
+
+            <div class="product-card-footer">
+              <div>
+                <span class="product-price-small" id="priceCableDisplay" data-price-usd="14.99">US$14.99</span>
+                <span style="display: block; font-size: 12px; color: var(--text-muted);">Launch placeholder price</span>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm select-product-btn" data-product="Cable Organiser">
+                Order Cable Organiser
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- DeskLift Pro Technical Specifications -->
+        <h3>DeskLift Pro Specifications</h3>
         <div class="specs-wrap" style="margin-bottom: 0;">
           <table class="specs-table">
-            <thead>
-              <tr>
-                <th scope="col">Specification</th>
-                <th scope="col" style="background: #fafafa; color: var(--text);">DeskLift Travel</th>
-                <th scope="col" style="background: #fafafa; color: var(--text);">DeskLift Pro</th>
-              </tr>
-            </thead>
             <tbody>
               <tr>
                 <th scope="row">Primary Use</th>
-                <td>Travel, mobile workstations &amp; bags</td>
-                <td>Permanent home &amp; studio desk setups</td>
+                <td>Permanent home, office &amp; studio desk setups</td>
               </tr>
               <tr>
                 <th scope="row">Chassis</th>
-                <td>Slim foldable aluminium frame</td>
                 <td>Heavy-duty solid aluminium desk stand</td>
               </tr>
               <tr>
                 <th scope="row">Video Output</th>
-                <td>HDMI output</td>
                 <td>HDMI 4K@60Hz</td>
               </tr>
               <tr>
                 <th scope="row">Power Delivery</th>
-                <td>Pass-through USB-C charging</td>
                 <td>100W USB-C PD pass-through charging</td>
               </tr>
               <tr>
                 <th scope="row">Data Ports</th>
-                <td>USB-A &amp; USB-C ports</td>
                 <td>3× USB 3.0 + USB-C data port</td>
               </tr>
               <tr>
                 <th scope="row">Card Readers</th>
-                <td>Built-in SD &amp; TF slots</td>
                 <td>None (streamlined I/O layout)</td>
               </tr>
               <tr>
                 <th scope="row">Compatibility</th>
-                <td colspan="2">Compatible with MacBook and USB-C laptops supporting DisplayPort Alt Mode</td>
+                <td>Compatible with MacBook and USB-C laptops supporting DisplayPort Alt Mode</td>
               </tr>
             </tbody>
           </table>
@@ -1358,18 +1283,18 @@
         <span class="eyebrow">02 • Complete Kit &amp; Checkout</span>
         <h2>Desk Setup Bundle</h2>
         <p class="lead">
-          Pair our foldable aluminium stand with integrated USB-C hub, MagSafe-compatible phone stand, and cable organiser in one box. Compatible with MacBook.
+          Pair our heavy aluminium stand with integrated USB-C hub, MagSafe-compatible phone stand, and cable organiser in one box. Compatible with MacBook.
         </p>
 
         <div class="two-col">
           <div>
             <div class="feature-grid">
               <div class="card">
-                <h3>Foldable Stand + Integrated Hub</h3>
-                <p>Brushed aluminium riser folds flat for travel while housing HDMI, USB-A, USB-C, and SD/TF card readers directly in the base.</p>
+                <h3>Stand + Integrated Hub</h3>
+                <p>Solid aluminium riser lifts your screen to eye level while housing HDMI 4K@60Hz, USB 3.0, and USB-C ports in the base.</p>
               </div>
               <div class="card">
-                <h3>Pass-Through Power Delivery</h3>
+                <h3>100W Pass-Through Power</h3>
                 <p>Keep your laptop charged through the hub’s dedicated USB-C PD input while running an external monitor and accessories.</p>
               </div>
               <div class="card">
@@ -1385,7 +1310,7 @@
             <div class="card">
               <h3>What’s in the Bundle Box</h3>
               <ul class="box-list">
-                <li>1× Foldable Aluminium Laptop Stand with Integrated USB-C Hub</li>
+                <li>1× DeskLift Pro Aluminium Laptop Stand with Integrated USB-C Hub</li>
                 <li>1× Braided USB-C Host Connection Cable</li>
                 <li>1× MagSafe-Compatible Aluminium Phone Stand</li>
                 <li>1× Multi-Slot Desk Cable Organiser</li>
@@ -1407,7 +1332,6 @@
                 <label for="orderProduct">Select Product</label>
                 <select id="orderProduct" name="product" class="form-control">
                   <option value="Desk Setup Bundle">Desk Setup Bundle</option>
-                  <option value="DeskLift Travel">DeskLift Travel (Slim Foldable Stand + Hub)</option>
                   <option value="DeskLift Pro">DeskLift Pro (Heavy Stand + 100W Hub)</option>
                   <option value="Cable Organiser">Cable Organiser</option>
                   <option value="Desk Setup Bundle + Custom LED Sign">Desk Setup Bundle + Custom LED Sign</option>
@@ -1586,7 +1510,7 @@
           <div class="pillars-grid">
             <div class="card">
               <h3>No-MOQ First Trial</h3>
-              <p>Test DeskLift Travel, DeskLift Pro, or the Desk Setup Bundle in your store with a low initial sample order before scaling up.</p>
+              <p>Test DeskLift Pro or the Desk Setup Bundle in your store with a low initial sample order before scaling up.</p>
             </div>
             <div class="card">
               <h3>5-Piece Reorders</h3>
@@ -1620,7 +1544,7 @@
               <div class="form-group">
                 <label for="wsProduct">Interest</label>
                 <select id="wsProduct" name="wsProduct" class="form-control">
-                  <option value="DeskLift Travel & Pro (Wholesale)">DeskLift Travel &amp; Pro (Wholesale)</option>
+                  <option value="DeskLift Pro (Wholesale)">DeskLift Pro (Wholesale)</option>
                   <option value="Desk Setup Bundle (Wholesale)">Desk Setup Bundle (Wholesale)</option>
                   <option value="Custom LED Signs (Trade / Reseller)">Custom LED Signs (Trade / Reseller)</option>
                   <option value="All Product Lines">All Product Lines</option>
@@ -1686,9 +1610,9 @@
 
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary>What is the difference between DeskLift Travel and DeskLift Pro?</summary>
+            <summary>Which laptops work with DeskLift Pro?</summary>
             <p>
-              DeskLift Travel is a slim, foldable stand made for portability and includes HDMI, USB-A, USB-C, and built-in SD/TF card slots. DeskLift Pro is a heavier solid-aluminium stand made for permanent desk setups, upgrading the hub to 4K@60Hz HDMI, 100W USB-C Power Delivery, and 3× USB 3.0 ports (without SD/TF slots). Both are compatible with MacBook models.
+              DeskLift Pro is compatible with MacBook models and other USB-C laptops that support DisplayPort Alt Mode for video output and USB-C Power Delivery. Its integrated hub provides 4K@60Hz HDMI, up to 100W PD pass-through charging, 3× USB 3.0 ports, and a USB-C data port (no SD/TF card slots).
             </p>
           </details>
 
@@ -1716,7 +1640,7 @@
           <details class="faq-item">
             <summary>What warranty is included?</summary>
             <p id="warrantyAnswer">
-              Both our DeskLift hub electronics and Custom LED Sign power/dimmer components are covered against manufacturing defects. Exact warranty coverage terms are confirmed on your order invoice prior to payment.
+              Both our DeskLift Pro hub electronics and Custom LED Sign power/dimmer components are covered against manufacturing defects. Exact warranty coverage terms are confirmed on your order invoice prior to payment.
             </p>
           </details>
         </div>
@@ -1747,7 +1671,7 @@
 
         <div>
           <div class="footer-links">
-            <a href="#products">DeskLift Lineup</a>
+            <a href="#products">DeskLift Pro</a>
             <a href="#bundle">Desk Setup Bundle</a>
             <a href="#custom-sign">Custom LED Sign</a>
             <a href="#wholesale">Wholesale</a>
@@ -1793,9 +1717,6 @@
 
       // Product image filenames (stored in the same GitHub folder as index.html)
       productImages: {
-        deskLiftTravel: [
-          "al-standhub.jpg"
-        ],
         deskLiftPro: [
           "Lstand1.jpg",
           "Lstand2.jpg",
@@ -1803,13 +1724,20 @@
           "Lstand4.jpg",
           "Lstand5.jpg",
           "Lstand6.jpg"
+        ],
+        cableOrganiser: [
+          "Cable.jpg",
+          "Cable (2).jpg",
+          "Cable (3).jpg",
+          "Cable (4).jpg",
+          "Cable (5).jpg",
+          "Cable (6).jpg"
         ]
       },
 
       // Placeholder base prices in USD (edit once supplier quotes are finalized)
       prices: {
         bundle: 79.99,
-        deskLiftTravel: 59.99,
         deskLiftPro: 89.99,
         cableOrganiser: 14.99,
         sign60cm: 149,
@@ -1850,7 +1778,6 @@
         container.classList.add("is-single");
       }
 
-      // Build slides and dots
       images.forEach((src, idx) => {
         const slide = document.createElement("div");
         slide.className = "gallery-slide";
@@ -1884,7 +1811,6 @@
       prevBtn?.addEventListener("click", () => goTo(currentIndex - 1));
       nextBtn?.addEventListener("click", () => goTo(currentIndex + 1));
 
-      // Touch swipe support for mobile
       let touchStartX = 0;
       container.addEventListener("touchstart", (e) => {
         touchStartX = e.changedTouches[0].clientX;
@@ -1901,15 +1827,8 @@
       goTo(0);
     }
 
-    // Map product dropdown names to their CONFIG price and helper note
     function getHardwareProductMeta(productName) {
       switch (productName) {
-        case "DeskLift Travel":
-          return {
-            usd: CONFIG.prices.deskLiftTravel,
-            badge: "Travel Stand",
-            note: "Slim foldable stand with USB-C hub, HDMI, USB & SD/TF slots."
-          };
         case "DeskLift Pro":
           return {
             usd: CONFIG.prices.deskLiftPro,
@@ -1955,11 +1874,9 @@
     }
 
     function updateAllPrices() {
-      const travelEl = document.getElementById("priceTravelDisplay");
       const proEl = document.getElementById("priceProDisplay");
       const cableEl = document.getElementById("priceCableDisplay");
 
-      if (travelEl) travelEl.setAttribute("data-price-usd", CONFIG.prices.deskLiftTravel);
       if (proEl) proEl.setAttribute("data-price-usd", CONFIG.prices.deskLiftPro);
       if (cableEl) cableEl.setAttribute("data-price-usd", CONFIG.prices.cableOrganiser);
 
@@ -2002,30 +1919,25 @@
     document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("currentYear").textContent = new Date().getFullYear();
 
-      // Initialize product photo galleries
-      initProductGallery("galleryTravel", CONFIG.productImages.deskLiftTravel, "DeskLift Travel");
       initProductGallery("galleryPro", CONFIG.productImages.deskLiftPro, "DeskLift Pro");
+      initProductGallery("galleryCable", CONFIG.productImages.cableOrganiser, "Cable Organiser");
 
       updateAllPrices();
 
-      // Sync warranty FAQ text from CONFIG.warrantyDuration
       const warrantyEl = document.getElementById("warrantyAnswer");
       if (warrantyEl && CONFIG.warrantyDuration.trim()) {
-        warrantyEl.textContent = `Both our DeskLift hub electronics and Custom LED Sign power/dimmer components are covered by a ${CONFIG.warrantyDuration.trim()} hardware warranty against manufacturing defects.`;
+        warrantyEl.textContent = `Both our DeskLift Pro hub electronics and Custom LED Sign power/dimmer components are covered by a ${CONFIG.warrantyDuration.trim()} hardware warranty against manufacturing defects.`;
       }
 
-      // Currency selector listener
       const currencySelector = document.getElementById("currencySelector");
       currencySelector.addEventListener("change", (e) => {
         activeCurrency = e.target.value;
         updateAllPrices();
       });
 
-      // Product dropdown change updates order card price
       const orderProductSelect = document.getElementById("orderProduct");
       orderProductSelect.addEventListener("change", updateAllPrices);
 
-      // Quick "Order [Product]" buttons preselect the item and scroll to order form
       document.querySelectorAll(".select-product-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const chosen = btn.getAttribute("data-product");
@@ -2043,7 +1955,6 @@
         });
       });
 
-      // Header & Footer quick WhatsApp links
       const quickGreeting = `Hi ${CONFIG.brandName}, I'd like to enquire about placing an order.`;
       document.getElementById("headerWhatsAppBtn").addEventListener("click", () => {
         openWhatsApp(quickGreeting);
@@ -2053,7 +1964,6 @@
         openWhatsApp(quickGreeting);
       });
 
-      // Custom LED Sign live preview
       const signTextInput = document.getElementById("signText");
       const ledPreviewText = document.getElementById("ledPreviewText");
       const signColorSelect = document.getElementById("signColor");
@@ -2075,7 +1985,6 @@
         radio.addEventListener("change", updateAllPrices);
       });
 
-      // 1. Hardware Order Form -> WhatsApp
       document.getElementById("bundleOrderForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const name = document.getElementById("orderName").value.trim();
@@ -2100,7 +2009,6 @@
         openWhatsApp(lines.join("\n"));
       });
 
-      // 2. Custom LED Sign Proof Form -> WhatsApp
       document.getElementById("customSignForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const text = document.getElementById("signText").value.trim();
@@ -2125,7 +2033,6 @@
         openWhatsApp(lines.join("\n"));
       });
 
-      // 3. Wholesale Enquiry Form -> WhatsApp
       document.getElementById("wholesaleForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const name = document.getElementById("wsName").value.trim();
