@@ -369,6 +369,12 @@
       user-select: none;
     }
 
+    .product-gallery-dark {
+      background: #090c10;
+      border-color: #26313f;
+      margin-bottom: 24px;
+    }
+
     .gallery-track {
       display: flex;
       width: 100%;
@@ -384,6 +390,10 @@
       align-items: center;
       justify-content: center;
       background: #ffffff;
+    }
+
+    .product-gallery-dark .gallery-slide {
+      background: #090c10;
     }
 
     .gallery-slide img {
@@ -1403,6 +1413,15 @@
 
         <div class="two-col">
           <div>
+            <!-- 3-Slide LED Photo Gallery (led.jpg, led (2).jpg, led3.jpg) -->
+            <div class="product-gallery product-gallery-dark" id="galleryLed" role="region" aria-label="Custom LED Sign photos">
+              <div class="gallery-track"></div>
+              <span class="gallery-counter"></span>
+              <button type="button" class="gallery-arrow prev" aria-label="Previous Custom LED Sign photo">&#8249;</button>
+              <button type="button" class="gallery-arrow next" aria-label="Next Custom LED Sign photo">&#8250;</button>
+              <div class="gallery-dots" role="tablist" aria-label="Choose Custom LED Sign photo slide"></div>
+            </div>
+
             <!-- Interactive Live Text Preview -->
             <div class="led-preview-box">
               <div id="ledPreviewText" class="led-word">TAWAKALHUB</div>
@@ -1732,6 +1751,11 @@
           "Cable (4).jpg",
           "Cable (5).jpg",
           "Cable (6).jpg"
+        ],
+        ledSign: [
+          "led.jpg",
+          "led (2).jpg",
+          "led3.jpg"
         ]
       },
 
@@ -1921,6 +1945,7 @@
 
       initProductGallery("galleryPro", CONFIG.productImages.deskLiftPro, "DeskLift Pro");
       initProductGallery("galleryCable", CONFIG.productImages.cableOrganiser, "Cable Organiser");
+      initProductGallery("galleryLed", CONFIG.productImages.ledSign, "Custom LED Sign");
 
       updateAllPrices();
 
